@@ -8,6 +8,12 @@ which produce a page that looks unconsidered while claiming a deliberate design:
 2. Inventing a palette for a project that already has one, so the same project
    looks different in every session.
 
+## Contents
+
+- Load the fonts you name
+- Inherit the project's design system before inventing one
+- Record the brand once, inherit it every run
+
 ## Load the fonts you name
 
 The shipped CSS in `assets/` names `"Barlow Condensed"` and `"JetBrains Mono"`.
@@ -27,6 +33,22 @@ before the styles that use it:
 
 Swap the families for the project's own when it has them, and keep the shape.
 Every stack still ends in a real fallback, because a font host can fail.
+
+Every stylesheet in `assets/` reads its faces from three tokens, so a brand sets
+them once and every component follows, including matrix headers, grade tiles and
+diagram labels:
+
+```css
+.roadmap-shell{
+  --rm-font-display: "Outfit", system-ui, sans-serif;
+  --rm-font-body: "Outfit", system-ui, sans-serif;
+  --rm-font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+```
+
+Do not override `font-family` selector by selector. A hub that did so left its
+matrix headers and view headings in the fallback face, because those selectors
+were not on its list.
 
 Do not assume the CSP blocks font CDNs. It does not block Google Fonts, and a
 page that states otherwise in its own design record is wrong and will keep the
@@ -89,8 +111,8 @@ problem.
 **Only invent a visual world when the project genuinely has no design system**,
 and then record what you invented in the same block so the next run inherits it.
 The skill's own default, when nothing exists to inherit, is the readiness
-register in `SKILL.md`: condensed grotesque caps display, workhorse grotesque
-body, mono tokens. State that you used the default rather than implying the
+register in `DESIGN.md` and `assets/progress-shell.css`: condensed grotesque caps
+display, workhorse grotesque body, mono for dates and revisions. State that you used the default rather than implying the
 project chose it.
 
 The user's own words outrank all of the above, including a request for a look

@@ -49,7 +49,12 @@ test('every non-spec frontmatter key is declared, with its distribution cost wri
 // misses either half leaves the command and the metadata disagreeing, and the
 // half-renamed one is the one nobody notices until a user types the old name.
 test('the skill name, the directory and the documented command all agree', () => {
-  assert.equal(fields.name, root.split('/').pop(), 'frontmatter name and directory name disagree');
+  // The directory names the command only where Claude Code loads the checkout as a personal skill
+  // (`.../skills/<name>`). A plain clone is `horizons-skill`, and a worktree has any name; there the
+  // plugin manifest carries the name instead, so check the half that applies.
+  const [parent, directory] = root.split('/').slice(-2);
+  if (parent === 'skills') assert.equal(fields.name, directory, 'frontmatter name and directory name disagree');
+  else assert.equal(fields.name, JSON.parse(readFileSync(join(root, '.claude-plugin', 'plugin.json'), 'utf8')).name, 'frontmatter name and plugin name disagree');
   assert.match(source, new RegExp(`^# /${fields.name} `, 'm'), 'the title does not name the command');
   assert.ok(readme.startsWith(`# /${fields.name} `), 'README does not name the command');
   // The upgrade section names the retired command on purpose; anywhere else,

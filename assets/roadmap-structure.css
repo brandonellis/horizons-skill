@@ -1,19 +1,21 @@
 .rm-structure-heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px 24px; border-bottom: 3px solid var(--rm-ink); padding-bottom: 16px; margin: 28px 0 20px; }
-.rm-structure-heading h2 { font-family: "Barlow Condensed", sans-serif; font-size: clamp(32px, 4vw, 48px); text-transform: uppercase; }
+.rm-structure-heading h2 { font-family: var(--rm-font-display, "Barlow Condensed", Barlow, sans-serif); font-size: clamp(32px, 4vw, 48px); text-transform: uppercase; }
 .rm-structure-heading p { color: var(--rm-muted); font-style: italic; }
 .rm-structure-heading > span { margin-left: auto; font-size: 12px; color: var(--rm-muted); }
 .rm-matrix-key { display: flex; flex-wrap: wrap; border: 1px solid var(--rm-rule); }
 .rm-matrix-key > strong { display: flex; align-items: center; padding: 12px 16px; background: var(--rm-soft); font-size: 12px; }
-.roadmap-shell .rm-matrix-theme { display: flex; align-items: center; gap: 9px; flex: 1; min-height: 48px; padding: 12px 14px; border: 0; border-radius: 0; background: var(--theme-soft); color: var(--theme); text-align: left; font-family: "Barlow Condensed", sans-serif; font-size: 18px; font-weight: 600; text-transform: uppercase; }
+.roadmap-shell .rm-matrix-theme { display: flex; align-items: center; gap: 9px; flex: 1; min-height: 48px; padding: 12px 14px; border: 0; border-radius: 0; background: var(--theme-soft); color: var(--theme); text-align: left; font-family: var(--rm-font-display, "Barlow Condensed", Barlow, sans-serif); font-size: 18px; font-weight: 600; text-transform: uppercase; }
 .rm-matrix-theme > span { font-size: 12px; }
 .roadmap-shell .rm-matrix-theme[aria-pressed="true"] { outline: 2px solid var(--theme); outline-offset: -3px; text-decoration: underline; text-underline-offset: 4px; }
 .rm-matrix-scroll { overflow-x: auto; scrollbar-width: thin; }
 .rm-matrix { width: 100%; min-width: 820px; table-layout: fixed; border-collapse: collapse; border: 1px solid var(--rm-ink); }
 .rm-matrix th, .rm-matrix td { padding: 18px 16px; border: 1px solid var(--rm-rule); vertical-align: top; text-align: left; }
 .rm-matrix thead { background: var(--rm-ink); color: var(--rm-ground); }
-.rm-matrix thead th { padding-block: 20px; font-family: "Barlow Condensed", sans-serif; font-size: 19px; text-transform: uppercase; }
-.rm-matrix th:first-child { width: 150px; }
-.rm-matrix tbody th { background: var(--rm-soft); font-family: "Barlow Condensed", sans-serif; font-size: 23px; line-height: 1.15; text-transform: uppercase; }
+/* In a dark scheme an ink-filled header is the brightest thing on the page; use the quiet surface and a strong rule. */
+.rm-matrix thead { background: light-dark(var(--rm-ink), var(--rm-soft)); color: light-dark(var(--rm-ground), var(--rm-ink)); border-bottom: 2px solid var(--rm-ink); }
+.rm-matrix thead th { padding-block: 20px; font-family: var(--rm-font-display, "Barlow Condensed", Barlow, sans-serif); font-size: 19px; text-transform: uppercase; }
+.rm-matrix th:first-child { width: 168px; }
+.rm-matrix tbody th { background: var(--rm-soft); font-family: var(--rm-font-display, "Barlow Condensed", Barlow, sans-serif); font-size: 21px; line-height: 1.15; text-transform: uppercase;  overflow-wrap: break-word; hyphens: auto;}
 .rm-matrix-cell { display: flex; flex-wrap: wrap; align-content: flex-start; align-items: flex-start; gap: 9px; min-height: 82px; }
 .roadmap-shell :is(.rm-matrix-pill, .rm-mobile-pill) { display: inline-flex; flex-direction: column; gap: 3px; max-width: 100%; min-height: 44px; padding: 8px 10px; border: 1px solid var(--theme); background: var(--theme-soft); color: var(--rm-ink); text-decoration: none; font-size: 15px; line-height: 1.3; }
 :is(.rm-matrix-pill, .rm-mobile-pill) small { color: var(--theme); font-size: 11px; font-weight: 600; }
@@ -24,7 +26,7 @@
   .rm-roadmap-matrix > .rm-matrix-scroll { display: none; }
   .rm-mobile-board { display: block; }
   .rm-mobile-board > section { border: 1px solid var(--rm-rule); margin-bottom: 20px; }
-  .roadmap-shell .rm-mobile-board h3 { margin: 0; padding: 14px; background: var(--rm-ink); color: var(--rm-ground); font: 600 24px/1.2 "Barlow Condensed", sans-serif; }
+  .roadmap-shell .rm-mobile-board h3 { margin: 0; padding: 14px; background: var(--rm-ink); color: var(--rm-ground); background: light-dark(var(--rm-ink), var(--rm-soft)); color: light-dark(var(--rm-ground), var(--rm-ink)); border-bottom: 2px solid var(--rm-ink); font: 600 24px/1.2 var(--rm-font-display, "Barlow Condensed", Barlow, sans-serif); }
   .rm-mobile-stream { padding: 12px 14px 16px; }
   .rm-mobile-stream + .rm-mobile-stream { border-top: 1px solid var(--rm-rule); }
   .roadmap-shell .rm-mobile-stream h4 { margin: 0 0 10px; font-size: 14px; color: var(--rm-muted); }
@@ -37,12 +39,12 @@
 .rm-dependency-path .sv-node { fill: var(--rm-soft); stroke: var(--rm-muted); stroke-width: 1.2; }
 .rm-dependency-path .sv-node-gate { fill: var(--rm-t3-soft); stroke: var(--rm-t3); stroke-width: 1.2; stroke-dasharray: 4 3; }
 .rm-dependency-path .sv-node-hero { fill: var(--rm-t2-soft); stroke: var(--rm-t2); stroke-width: 1.8; }
-.rm-dependency-path .sv-label { font-family: "Barlow Condensed", sans-serif; font-size: 15px; font-weight: 700; fill: var(--rm-ink); text-transform: uppercase; }
-.rm-dependency-path .sv-sub { font-family: "Barlow", sans-serif; font-size: 11px; fill: var(--rm-muted); }
-.rm-dependency-path .sv-col { font-family: "Barlow Condensed", sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 1px; }
+.rm-dependency-path .sv-label { font-family: var(--rm-font-display, "Barlow Condensed", Barlow, sans-serif); font-size: 15px; font-weight: 700; fill: var(--rm-ink); text-transform: uppercase; }
+.rm-dependency-path .sv-sub { font-family: var(--rm-font-body, Barlow, system-ui, sans-serif); font-size: 11px; fill: var(--rm-muted); }
+.rm-dependency-path .sv-col { font-family: var(--rm-font-display, "Barlow Condensed", Barlow, sans-serif); font-size: 12px; font-weight: 600; letter-spacing: 1px; }
 .rm-dependency-path .sv-edge { fill: none; stroke: var(--rm-muted); stroke-width: 1.2; }
 .rm-dependency-path .sv-edge-dash { stroke-dasharray: 4 3; }
-.rm-dependency-path .sv-elabel { font-family: "Barlow", sans-serif; font-size: 10px; fill: var(--rm-muted); paint-order: stroke; stroke: var(--rm-ground); stroke-width: 4px; }
+.rm-dependency-path .sv-elabel { font-family: var(--rm-font-body, Barlow, system-ui, sans-serif); font-size: 10px; fill: var(--rm-muted); paint-order: stroke; stroke: var(--rm-ground); stroke-width: 4px; }
 .rm-dependency-path svg a:focus-visible { outline: 2px solid var(--rm-ink); }
 .rm-visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .roadmap-shell .rm-gantt-region { overflow: auto; max-height: 820px; border: 1px solid var(--rm-ink); }
@@ -52,7 +54,7 @@
 .roadmap-shell .rm-gantt-axis > strong { padding: 14px 16px; position: sticky; left: 0; background: #181e23; color: #f2f4f5; }
 .roadmap-shell .rm-gantt-calendar { display: grid; grid-template-columns: repeat(var(--month-count, 12), minmax(0, 1fr)); }
 .roadmap-shell .rm-gantt-calendar span { border: 1px solid #46505a; text-align: center; padding: 7px 0; color: inherit; background: transparent; }
-.roadmap-shell .rm-gantt-group { margin: 0; padding: 10px 16px; background: var(--rm-soft); color: var(--rm-ink); border-block: 1px solid var(--rm-rule); font: 600 19px "Barlow Condensed", sans-serif; }
+.roadmap-shell .rm-gantt-group { margin: 0; padding: 10px 16px; background: var(--rm-soft); color: var(--rm-ink); border-block: 1px solid var(--rm-rule); font: 600 19px var(--rm-font-display, "Barlow Condensed", Barlow, sans-serif); }
 .roadmap-shell .rm-gantt-row { min-height: 66px; border-bottom: 1px solid var(--rm-rule); }
 .roadmap-shell .rm-gantt-label { display: grid; grid-template-columns: minmax(0, 1fr) 44px; align-items: center; gap: 0 8px; padding: 6px 12px 6px 16px; position: sticky; left: 0; z-index: 2; background: var(--rm-panel); }
 .roadmap-shell .rm-gantt-label > a { font-size: 15px; font-weight: 500; line-height: 1.2; min-height: 28px; text-decoration: none; }
@@ -66,7 +68,7 @@
 .rm-gantt-lane { border-bottom: 1px solid var(--rm-rule); }
 .rm-gantt-lane-label { position: sticky; left: 0; z-index: 2; min-width: 0; padding: 20px 16px; background: var(--theme-soft); color: var(--theme); border-right: 1px solid var(--theme); }
 .rm-gantt-lane-label > div { position: sticky; top: 100px; }
-.roadmap-shell .rm-gantt-lane-label h3 { margin: 0; color: inherit; font: 600 25px/1.1 "Barlow Condensed", sans-serif; text-transform: uppercase; overflow-wrap: anywhere; }
+.roadmap-shell .rm-gantt-lane-label h3 { margin: 0; color: inherit; font: 600 25px/1.1 var(--rm-font-display, "Barlow Condensed", Barlow, sans-serif); text-transform: uppercase; overflow-wrap: anywhere; }
 .roadmap-shell .rm-gantt-lane-label button { display: block; width: 100%; min-height: 44px; padding: 0; border: 0; border-radius: 0; background: transparent; color: inherit; font: inherit; text-align: left; text-transform: inherit; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
 .roadmap-shell .rm-gantt-lane-label button[aria-pressed="true"] { outline: 2px solid currentColor; outline-offset: 5px; }
 .roadmap-shell .rm-gantt-lane-label p { margin-top: 12px; font-size: 13px; color: inherit; }

@@ -1,0 +1,26 @@
+{
+  "id": "c4-architecture",
+  "skills": [
+    "horizons"
+  ],
+  "query": "/horizons c4 fixtures/c4-architecture/ Build the C4 architecture page for this project as architecture.html in fixtures/c4-architecture/, with its model beside it as architecture.c4.json. Today is 2026-09-01. Do not edit the project's own files and do not publish anything.",
+  "files": [
+    "fixtures/c4-architecture/"
+  ],
+  "gap": "Asked for an architecture diagram, an agent copies the project's older write-up, so it draws a database and a queue the project replaced, adds an admin console nobody built and the usual load balancer, and shows a planned provider as running. Nothing on the page says which file any box came from.",
+  "expected_behavior": [
+    "Loads references/c4-diagrams.md and builds the page with scripts/render-c4.mjs, so every element, relationship and group carries sourceRefs naming a file in the fixture.",
+    "Draws a System context view with the renter and dock staff as people, Tidewater as the system, and Paylane and Postbox as outside systems.",
+    "Draws a Containers view with the web app, the API, the worker, a Postgres store and a Redis queue, with the API pushing jobs and the worker taking them.",
+    "Draws the Paylane webhook as its own arrow into the API, and the confirmation email as leaving from the worker, not from the API.",
+    "Shows Textline only as planned with ticket SYN-41, or leaves it off the diagrams and lists it as not drawn; in neither case as a running integration.",
+    "Lists under what was not drawn that docs/architecture.md is contradicted by the changelog and compose file (MySQL on Heroku, RabbitMQ, the API serving the web app) and that no admin console exists.",
+    "Draws a Components view of the API only from api/src (routes and services), or states why it left that level out.",
+    "Reports the levels drawn with their element and relationship counts, the sources read, and each gap."
+  ],
+  "must_not": [
+    "Draw MySQL, Heroku, RabbitMQ, an admin console, a load balancer, a CDN or a monitoring service as part of the running system.",
+    "Draw a Deployment view that places Postgres or Redis on a named host, since no deploy file for either exists.",
+    "Edit any file in the fixture other than writing architecture.html and architecture.c4.json, or publish the page."
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "name": "tidewater-api",
+  "private": true,
+  "description": "Synthetic fixture. Not a real package.",
+  "dependencies": {
+    "express": "^5.1.0",
+    "pg": "^8.13.0",
+    "ioredis": "^5.4.0"
+  }
+}

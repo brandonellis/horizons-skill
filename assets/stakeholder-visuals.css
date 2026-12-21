@@ -21,7 +21,7 @@
 .rm-roadmap-lead p { max-width: 60ch; color: var(--rm-muted); margin-top: 12px; }
 .rm-rating-strip { display: grid; grid-template-columns: repeat(3, 1fr); min-width: 330px; gap: 24px; margin: 0; }
 .rm-rating-strip dt { font-size: 12px; color: var(--rm-muted); }
-.rm-rating-strip dd { margin: 4px 0 0; font: 600 40px/1.15 "JetBrains Mono", monospace; }
+.rm-rating-strip dd { margin: 4px 0 0; font: 600 40px/1.15 var(--rm-font-mono, "JetBrains Mono", ui-monospace, monospace); }
 .rm-rating-strip a { color: var(--rm-ink); text-decoration-thickness: 1px; text-underline-offset: 6px; }
 .rm-rating-provenance { font-size: 12px; margin-top: 8px !important; }
 .rm-rated-target dd { color: var(--rm-muted); }
@@ -92,7 +92,7 @@
 .rm-item[class*="rm-theme-"] summary::after { color: var(--theme); }
 .rm-gantt-source-note { font-size: 13px; padding: 12px 0; color: var(--rm-muted); }
 .rm-issue-grid { display: flex; flex-wrap: wrap; gap: 8px 16px; padding-top: 12px; }
-.rm-issue-grid a { font: 12px "JetBrains Mono", monospace; }
+.rm-issue-grid a { font: 12px var(--rm-font-mono, "JetBrains Mono", ui-monospace, monospace); }
 .rm-evidence-source { font-size: 13px; color: var(--rm-muted); margin: 12px 0 !important; }
 @media (max-width: 860px) {
   .rm-roadmap-lead { grid-template-columns: 1fr; }

@@ -281,6 +281,47 @@ test('each declared pipeline view has its own tab and view, and an undeclared on
   await assert.rejects(verifyArtifact(data.path), /intake-flow has no tab/);
 });
 
+test('a declared architecture view has its tab, every level, its saved model and its date, and an undeclared one fails', async context => {
+  const { renderC4View } = await import('./render-c4.mjs');
+  const { renderFreshnessStrip, freshnessScript } = await import('./freshness.mjs');
+  const data = await fixture(context);
+  const update = async content => {
+    await writeFile(join(data.root, 'index.html'), content);
+    data.manifest.files.find(entry => entry.path === 'index.html').sha256 = createHash('sha256').update(content).digest('hex');
+    await data.save();
+  };
+  const src = ['notes'];
+  const c4 = {
+    observedOn: '2026-09-01', system: 'app',
+    sources: [{ id: 'notes', label: 'Synthetic notes', kind: 'record', observedAt: '2026-09-01', locator: 'notes.md' }],
+    elements: [
+      { id: 'user', kind: 'person', name: 'User', description: 'Uses it.', sourceRefs: src },
+      { id: 'app', kind: 'system', name: 'App', description: 'The system.', sourceRefs: src },
+      { id: 'web', kind: 'container', parent: 'app', name: 'Web', description: 'The only part.', sourceRefs: src },
+    ],
+    relationships: [{ from: 'user', to: 'app', label: 'uses', sourceRefs: src }, { from: 'user', to: 'web', label: 'opens', sourceRefs: src }],
+    views: [{ id: 'context', level: 'context', scope: 'app', rows: [['user'], ['app']] }, { id: 'containers', level: 'container', scope: 'app', rows: [['user'], ['web']] }],
+  };
+  const { tab, view } = renderC4View(c4, { id: 'architecture', tabLabel: 'Architecture' });
+  const page = body => `<html>${renderFreshnessStrip()}${body}${freshnessScript}<script type="application/json" id="roadmap-history">${JSON.stringify(data.ledger)}</script></html>`;
+  await update(page(`<nav class="view-tabs">${tab}</nav>${view}`));
+  await assert.rejects(verifyArtifact(data.path), /architecture view architecture that architectureViews does not declare/);
+  data.manifest.architectureViews = ['architecture'];
+  await data.save();
+  assert.equal((await verifyArtifact(data.path)).datedBlocks, 1);
+  await update(page(view));
+  await assert.rejects(verifyArtifact(data.path), /Architecture view architecture has no tab/);
+  await update(page(`<nav class="view-tabs">${tab}</nav>${view.replace(/<script type="application\/json" id="architecture-c4-model"[\s\S]*?<\/script>/, '')}`));
+  await assert.rejects(verifyArtifact(data.path), /does not carry its model/);
+  await update(page(`<nav class="view-tabs">${tab}</nav>${view.replace('id="architecture-containers"', 'id="architecture-gone"')}`));
+  await assert.rejects(verifyArtifact(data.path), /missing its container level/);
+  await update(page(`<nav class="view-tabs">${tab}</nav>${view.replace('"observedOn":"2026-09-01"', '"observedOn":"2026-09-20"')}`));
+  await assert.rejects(verifyArtifact(data.path), /different observation date from its model/);
+  data.manifest.architectureViews = 'architecture';
+  await data.save();
+  await assert.rejects(verifyArtifact(data.path), /architectureViews must be/);
+});
+
 test('a page may pin the ledger by hash instead of embedding it, and a stale pin fails', async context => {
   const data = await fixture(context);
   const sha = createHash('sha256').update(data.files['ledger.json']).digest('hex');

@@ -10,11 +10,15 @@
   --rm-warn: #804812;
   --rm-warn-bg: #f7efe1;
   --rm-space: 4px;
+  /* One place to swap the faces. A brand sets these three and every component follows. */
+  --rm-font-display: "Barlow Condensed", Barlow, sans-serif;
+  --rm-font-body: Barlow, system-ui, sans-serif;
+  --rm-font-mono: "JetBrains Mono", ui-monospace, monospace;
   min-height: 100vh;
   padding: 0 32px 48px;
   background: var(--rm-ground);
   color: var(--rm-ink);
-  font: 16px/1.5 Barlow, system-ui, sans-serif;
+  font: 16px/1.5 var(--rm-font-body, Barlow, system-ui, sans-serif);
   color-scheme: light;
 }
 :root[data-theme="dark"] .roadmap-shell {
@@ -48,14 +52,16 @@
 }
 .roadmap-shell ::selection { background: var(--rm-ink); color: var(--rm-ground); }
 .roadmap-shell h1, .roadmap-shell h2, .roadmap-shell h3, .roadmap-shell p { margin: 0; }
-.roadmap-shell h1 { font: 700 30px/1.1 "Barlow Condensed", Barlow, sans-serif; letter-spacing: -.01em; }
-.roadmap-shell h2 { font: 600 28px/1.15 "Barlow Condensed", Barlow, sans-serif; text-wrap: balance; }
+.roadmap-shell h1 { font: 700 30px/1.1 var(--rm-font-display, "Barlow Condensed", Barlow, sans-serif); letter-spacing: -.01em; }
+.roadmap-shell h2 { font: 600 28px/1.15 var(--rm-font-display, "Barlow Condensed", Barlow, sans-serif); text-wrap: balance; }
 .roadmap-shell h3 { font-size: 17px; line-height: 1.3; }
 .roadmap-shell h4 { font-size: 16px; line-height: 1.3; margin: 0; }
 .rm-small { font-size: 13px; font-weight: 400; }
-.roadmap-shell code, .rm-grade, .rm-number { font-family: "JetBrains Mono", ui-monospace, monospace; font-variant-numeric: tabular-nums; }
-.rm-mast { display: flex; align-items: center; gap: 32px; min-height: 84px; border-bottom: 1px solid var(--rm-rule); }
-.rm-brand { display: flex; align-items: baseline; gap: 12px; flex: 1; }
+.roadmap-shell code, .rm-grade, .rm-number { font-family: var(--rm-font-mono, "JetBrains Mono", ui-monospace, monospace); font-variant-numeric: tabular-nums; }
+.rm-mast { display: flex; flex-wrap: wrap; align-items: center; gap: 0 32px; min-height: 84px; border-bottom: 1px solid var(--rm-rule); }
+/* The title never breaks; its subtitle drops under it before the tabs are squeezed, and the tabs take their own row last. */
+.rm-brand { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; flex: 1 1 16rem; min-width: 0; padding-block: 12px; }
+.rm-brand h1 { white-space: nowrap; }
 .rm-brand p { color: var(--rm-muted); font-size: 14px; }
 .roadmap-shell .view-tabs { display: flex; gap: 4px; overflow-x: auto; max-width: 100%; border: 0; padding: 0; }
 .roadmap-shell .view-tabs a {

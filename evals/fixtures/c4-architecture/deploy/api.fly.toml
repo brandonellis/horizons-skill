@@ -1,0 +1,7 @@
+# Synthetic deploy configuration.
+app = "tidewater-api"
+primary_region = "lhr"
+
+[env]
+  DATABASE_HOST = "tidewater-db.internal"
+  REDIS_HOST = "tidewater-queue.internal"

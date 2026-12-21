@@ -1,0 +1,423 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Saltmarsh architecture</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500;700&display=swap"><style>.roadmap-shell {
+  --rm-ground: #fafaf7;
+  --rm-panel: #ffffff;
+  --rm-ink: #1c2321;
+  --rm-muted: #56625d;
+  --rm-rule: #ccd2ca;
+  --rm-soft: #eff1ec;
+  --rm-link: #245d94;
+  --rm-focus: #245d94;
+  --rm-warn: #804812;
+  --rm-warn-bg: #f7efe1;
+  --rm-space: 4px;
+  /* One place to swap the faces. A brand sets these three and every component follows. */
+  --rm-font-display: "Barlow Condensed", Barlow, sans-serif;
+  --rm-font-body: Barlow, system-ui, sans-serif;
+  --rm-font-mono: "JetBrains Mono", ui-monospace, monospace;
+  min-height: 100vh;
+  padding: 0 32px 48px;
+  background: var(--rm-ground);
+  color: var(--rm-ink);
+  font: 16px/1.5 var(--rm-font-body, Barlow, system-ui, sans-serif);
+  color-scheme: light;
+}
+:root[data-theme="dark"] .roadmap-shell {
+  --rm-ground: #141a18;
+  --rm-panel: #1b2320;
+  --rm-ink: #e8eee9;
+  --rm-muted: #b1bdb4;
+  --rm-rule: #425048;
+  --rm-soft: #222e27;
+  --rm-link: #a2c9f2;
+  --rm-focus: #a2c9f2;
+  --rm-warn: #f3c391;
+  --rm-warn-bg: #332a20;
+  color-scheme: dark;
+}
+.roadmap-shell *, .roadmap-shell *::before, .roadmap-shell *::after { box-sizing: border-box; }
+.roadmap-shell [hidden] { display: none !important; }
+.rm-container { max-width: 1200px; margin: auto; min-width: 0; }
+.roadmap-shell a { color: var(--rm-link); text-underline-offset: 3px; }
+.roadmap-shell button, .roadmap-shell select, .roadmap-shell input { font: inherit; }
+.roadmap-shell button, .roadmap-shell select, .roadmap-shell input[type="search"] {
+  min-height: 44px; border: 1px solid var(--rm-rule); border-radius: 6px;
+  padding: 8px 12px; color: var(--rm-ink); background: var(--rm-panel); max-width: 100%;
+}
+.roadmap-shell button, .roadmap-shell select, .roadmap-shell summary { cursor: pointer; }
+.roadmap-shell button:hover, .roadmap-shell select:hover { border-color: var(--rm-ink); }
+.roadmap-shell button:disabled { cursor: default; color: var(--rm-muted); border-color: var(--rm-rule); background: var(--rm-soft); }
+.roadmap-shell input::placeholder { color: var(--rm-muted); opacity: 1; }
+.roadmap-shell :is(a, button, select, input, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--rm-focus); outline-offset: 3px;
+}
+.roadmap-shell ::selection { background: var(--rm-ink); color: var(--rm-ground); }
+.roadmap-shell h1, .roadmap-shell h2, .roadmap-shell h3, .roadmap-shell p { margin: 0; }
+.roadmap-shell h1 { font: 700 30px/1.1 var(--rm-font-display, "Barlow Condensed", Barlow, sans-serif); letter-spacing: -.01em; }
+.roadmap-shell h2 { font: 600 28px/1.15 var(--rm-font-display, "Barlow Condensed", Barlow, sans-serif); text-wrap: balance; }
+.roadmap-shell h3 { font-size: 17px; line-height: 1.3; }
+.roadmap-shell h4 { font-size: 16px; line-height: 1.3; margin: 0; }
+.rm-small { font-size: 13px; font-weight: 400; }
+.roadmap-shell code, .rm-grade, .rm-number { font-family: var(--rm-font-mono, "JetBrains Mono", ui-monospace, monospace); font-variant-numeric: tabular-nums; }
+.rm-mast { display: flex; flex-wrap: wrap; align-items: center; gap: 0 32px; min-height: 84px; border-bottom: 1px solid var(--rm-rule); }
+/* The title never breaks; its subtitle drops under it before the tabs are squeezed, and the tabs take their own row last. */
+.rm-brand { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; flex: 1 1 16rem; min-width: 0; padding-block: 12px; }
+.rm-brand h1 { white-space: nowrap; }
+.rm-brand p { color: var(--rm-muted); font-size: 14px; }
+.roadmap-shell .view-tabs { display: flex; gap: 4px; overflow-x: auto; max-width: 100%; border: 0; padding: 0; }
+.roadmap-shell .view-tabs a {
+  color: var(--rm-muted); text-decoration: none; display: inline-flex; align-items: center;
+  min-height: 52px; padding: 12px 16px; white-space: nowrap; border-bottom: 2px solid transparent;
+}
+.roadmap-shell .view-tabs a[aria-selected="true"] { color: var(--rm-ink); border-bottom-color: currentColor; font-weight: 600; }
+.roadmap-shell .view-tabs a:hover { color: var(--rm-ink); background: var(--rm-soft); }
+.rm-context { padding: 24px 0; border-bottom: 1px solid var(--rm-rule); }
+.rm-context-top, .rm-section-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px 24px; }
+.rm-control { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+.rm-control label { font-weight: 600; }
+.rm-source-grid { display: flex; flex-wrap: wrap; gap: 12px 28px; margin-top: 16px; font-size: 13px; color: var(--rm-muted); }
+.rm-source-grid span { display: block; }
+.rm-source-grid dd { margin: 4px 0 0; }
+.rm-source-grid .rm-status { display: inline-flex; }
+.rm-source-grid code { color: var(--rm-ink); overflow-wrap: anywhere; }
+.rm-status { display: inline-flex; gap: 8px; align-items: center; border: 1px solid var(--rm-rule); padding: 4px 10px; border-radius: 4px; font-size: 13px; color: var(--rm-muted); }
+.rm-status-warning { background: var(--rm-warn-bg); color: var(--rm-warn); border-color: transparent; }
+.rm-scope-panel, .rm-roadmap-panel, .rm-evidence-panel { padding-top: 28px; }
+.rm-intro { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px 24px; }
+.rm-intro p, .rm-description { color: var(--rm-muted); max-width: 72ch; margin-top: 8px; }
+.rm-notice { background: var(--rm-soft); padding: 16px 20px; margin-top: 20px; font-size: 14px; }
+.rm-notice strong { color: var(--rm-ink); }
+.rm-progress-band { display: grid; grid-template-columns: 1fr 1.4fr 1fr; margin-top: 24px; border-block: 1px solid var(--rm-rule); }
+.rm-progress-step { padding: 20px 24px 20px 0; min-width: 0; }
+.rm-progress-step + .rm-progress-step { border-left: 1px solid var(--rm-rule); padding-left: 24px; }
+.rm-progress-step dt { color: var(--rm-muted); font-size: 13px; }
+.rm-progress-step dd { margin: 8px 0 0; font-size: 24px; font-weight: 600; line-height: 1.15; }
+.rm-progress-step .rm-grade { font-size: 30px; }
+.rm-progress-step p { margin-top: 8px; font-size: 13px; color: var(--rm-muted); }
+.rm-measurements { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; padding: 20px 0; border-bottom: 1px solid var(--rm-rule); }
+.rm-measurements dt { font-size: 14px; }
+.rm-measurements dd { margin: 4px 0 0; font-size: 15px; font-weight: 600; }
+.rm-measurements p { font-size: 12px; color: var(--rm-muted); margin-top: 4px; }
+.rm-section { margin-top: 32px; }
+.rm-table-region { overflow-x: auto; max-width: 100%; margin-top: 16px; scrollbar-color: var(--rm-muted) var(--rm-soft); }
+.rm-table { border-collapse: collapse; width: 100%; text-align: left; }
+.rm-table caption { text-align: left; font-size: 13px; color: var(--rm-muted); padding-bottom: 12px; }
+.rm-table th, .rm-table td { padding: 14px 16px 14px 0; border-bottom: 1px solid var(--rm-rule); vertical-align: top; }
+.rm-table thead th { color: var(--rm-muted); font-size: 12px; font-weight: 500; }
+.rm-table tbody th { font-weight: 600; min-width: 140px; }
+.rm-table td { font-size: 14px; }
+.rm-table td small { display: block; color: var(--rm-muted); font-size: 12px; margin-top: 4px; }
+.rm-component-table th:nth-child(1) { width: 22%; }
+.rm-component-table th:nth-child(2), .rm-component-table th:nth-child(3) { width: 16%; }
+.rm-component-table th:nth-child(4) { width: 46%; }
+.rm-proof-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; padding: 0; list-style: none; margin: 20px 0 0; }
+.rm-proof-list li { border-top: 2px solid var(--rm-ink); padding-top: 16px; }
+.rm-proof-list p { font-size: 14px; color: var(--rm-muted); margin-top: 8px; }
+.rm-proof-list dl { margin: 16px 0 0; font-size: 13px; }
+.rm-proof-list dt { font-weight: 600; }
+.rm-proof-list dd { margin: 4px 0 12px; color: var(--rm-muted); }
+.rm-toolbar { display: flex; align-items: end; flex-wrap: wrap; gap: 16px; margin: 24px 0; }
+.rm-toolbar label { display: grid; gap: 6px; font-size: 13px; }
+.rm-toolbar input[type="search"] { width: 260px; }
+.rm-toolbar .rm-count { margin-left: auto; color: var(--rm-muted); font-size: 13px; align-self: center; }
+.rm-nnl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.rm-horizon { min-width: 0; }
+.rm-horizon-header { padding-bottom: 16px; border-bottom: 2px solid var(--rm-ink); }
+.rm-horizon-header p { font-size: 13px; color: var(--rm-muted); margin-top: 6px; }
+.rm-item { padding: 16px 0; border-bottom: 1px solid var(--rm-rule); overflow-wrap: anywhere; }
+.rm-item > summary { list-style: none; display: flex; align-items: baseline; gap: 12px; min-height: 44px; font-weight: 600; }
+.rm-item > summary::-webkit-details-marker { display: none; }
+.rm-item > summary::after { content: "+"; margin-left: auto; flex-shrink: 0; color: var(--rm-muted); font-weight: 400; }
+.rm-item[open] > summary::after { content: "−"; }
+.rm-item .rm-item-preview { color: var(--rm-muted); font-size: 14px; margin: 4px 0 10px; }
+.rm-item-body { font-size: 14px; padding-top: 12px; }
+.rm-item-body p { margin-bottom: 12px; }
+.rm-item-body ul { margin: 12px 0; padding-left: 20px; }
+.rm-item-body li + li { margin-top: 8px; }
+.rm-item-meta { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 12px; color: var(--rm-muted); }
+.rm-empty { padding: 24px; border: 1px dashed var(--rm-rule); color: var(--rm-muted); }
+.rm-history-record { margin-top: 16px; border-top: 1px solid var(--rm-rule); padding-top: 8px; }
+.rm-history-record > summary { padding: 14px 0; min-height: 48px; font-weight: 600; }
+.rm-history-record > summary span { color: var(--rm-muted); font-size: 14px; font-weight: 400; margin-left: 12px; }
+.rm-history-source { padding: 8px 0 16px; font-size: 13px; color: var(--rm-muted); }
+.rm-history-source code { overflow-wrap: anywhere; font-size: 11px; }
+.rm-archive-frame { width: 100%; min-height: 800px; border: 1px solid var(--rm-rule); background: var(--rm-panel); }
+.rm-print-archive { display: none; }
+.rm-footer { border-top: 1px solid var(--rm-rule); padding-top: 20px; margin-top: 40px; font-size: 12px; color: var(--rm-muted); }
+.rm-footer p + p { margin-top: 6px; }
+.rm-plain-navigation { padding-top: 16px; }
+@media (max-width: 860px) {
+  .rm-mast { gap: 16px; flex-wrap: wrap; padding: 20px 0 0; }
+  .rm-mast .view-tabs { order: 3; width: 100%; }
+  .rm-proof-list { grid-template-columns: 1fr; gap: 16px; }
+  .rm-proof-list li { border-top-width: 1px; }
+  .rm-proof-list dl { display: grid; grid-template-columns: 120px 1fr; gap: 8px 16px; }
+  .rm-proof-list dd { margin: 0; }
+  .rm-nnl { grid-template-columns: 1fr; gap: 32px; }
+}
+@media (max-width: 540px) {
+  .roadmap-shell { padding: 0 20px 32px; }
+  .rm-brand { display: block; }
+  .rm-brand p { margin-top: 4px; }
+  .rm-context { padding: 20px 0; }
+  .rm-control { display: grid; gap: 8px; width: 100%; }
+  .rm-control select { width: 100%; }
+  .rm-progress-band { grid-template-columns: 1fr; }
+  .rm-progress-step, .rm-progress-step + .rm-progress-step { padding: 16px 0; border-left: 0; }
+  .rm-progress-step + .rm-progress-step { border-top: 1px solid var(--rm-rule); }
+  .rm-progress-step dd { font-size: 22px; }
+  .rm-measurements { grid-template-columns: 1fr; gap: 16px; }
+  .rm-source-grid { gap: 12px; }
+  .rm-source-grid > div { width: 100%; }
+  .rm-component-table thead { display: none; }
+  .rm-component-table, .rm-component-table tbody, .rm-component-table tr { display: block; }
+  .rm-component-table tr { padding: 16px 0; border-bottom: 1px solid var(--rm-rule); }
+  .rm-component-table tbody th, .rm-component-table td { display: block; border: 0; padding: 4px 0; min-width: 0; }
+  .rm-component-table td[data-label]::before { content: attr(data-label) ": "; color: var(--rm-muted); }
+  .rm-toolbar label, .rm-toolbar input[type="search"] { width: 100%; }
+  .rm-toolbar .rm-count { margin-left: 0; }
+}
+@media print {
+  .roadmap-shell, :root[data-theme="dark"] .roadmap-shell {
+    --rm-ground: #fff; --rm-panel: #fff; --rm-ink: #111; --rm-muted: #444;
+    --rm-rule: #999; --rm-soft: #f4f4f4; --rm-link: #174976;
+    padding: 0; min-height: 0; color-scheme: light;
+  }
+  .roadmap-shell :is([data-view], [data-assessment-scope], [data-roadmap-format])[hidden] { display: block !important; }
+  .roadmap-shell [data-roadmap-item][hidden] { display: revert !important; }
+  .roadmap-shell :is(.view-tabs, [data-enhance-control], .rm-toolbar, .rm-plain-navigation, .rm-empty, .rm-archive-frame) { display: none !important; }
+  .rm-mast { min-height: 60px; }
+  .rm-scope-panel + .rm-scope-panel, .rm-history-record, .rm-evidence-panel, .rm-roadmap-panel { break-before: page; }
+  .rm-print-archive { display: block; white-space: pre-wrap; font: 11px/1.5 sans-serif; }
+  .roadmap-shell details::details-content { content-visibility: visible; display: block; }
+  .rm-nnl { grid-template-columns: 1fr; }
+  .rm-table-region { overflow: visible; }
+}
+.rm-structure-heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px 24px; border-bottom: 3px solid var(--rm-ink); padding-bottom: 16px; margin: 28px 0 20px; }
+.rm-structure-heading h2 { font-family: var(--rm-font-display, "Barlow Condensed", Barlow, sans-serif); font-size: clamp(32px, 4vw, 48px); text-transform: uppercase; }
+.rm-structure-heading p { color: var(--rm-muted); font-style: italic; }
+.rm-structure-heading > span { margin-left: auto; font-size: 12px; color: var(--rm-muted); }
+.rm-matrix-key { display: flex; flex-wrap: wrap; border: 1px solid var(--rm-rule); }
+.rm-matrix-key > strong { display: flex; align-items: center; padding: 12px 16px; background: var(--rm-soft); font-size: 12px; }
+.roadmap-shell .rm-matrix-theme { display: flex; align-items: center; gap: 9px; flex: 1; min-height: 48px; padding: 12px 14px; border: 0; border-radius: 0; background: var(--theme-soft); color: var(--theme); text-align: left; font-family: var(--rm-font-display, "Barlow Condensed", Barlow, sans-serif); font-size: 18px; font-weight: 600; text-transform: uppercase; }
+.rm-matrix-theme > span { font-size: 12px; }
+.roadmap-shell .rm-matrix-theme[aria-pressed="true"] { outline: 2px solid var(--theme); outline-offset: -3px; text-decoration: underline; text-underline-offset: 4px; }
+.rm-matrix-scroll { overflow-x: auto; scrollbar-width: thin; }
+.rm-matrix { width: 100%; min-width: 820px; table-layout: fixed; border-collapse: collapse; border: 1px solid var(--rm-ink); }
+.rm-matrix th, .rm-matrix td { padding: 18px 16px; border: 1px solid var(--rm-rule); vertical-align: top; text-align: left; }
+.rm-matrix thead { background: var(--rm-ink); color: var(--rm-ground); }
+/* In a dark scheme an ink-filled header is the brightest thing on the page; use the quiet surface and a strong rule. */
+.rm-matrix thead { background: light-dark(var(--rm-ink), var(--rm-soft)); color: light-dark(var(--rm-ground), var(--rm-ink)); border-bottom: 2px solid var(--rm-ink); }
+.rm-matrix thead th { padding-block: 20px; font-family: var(--rm-font-display, "Barlow Condensed", Barlow, sans-serif); font-size: 19px; text-transform: uppercase; }
+.rm-matrix th:first-child { width: 168px; }
+.rm-matrix tbody th { background: var(--rm-soft); font-family: var(--rm-font-display, "Barlow Condensed", Barlow, sans-serif); font-size: 21px; line-height: 1.15; text-transform: uppercase;  overflow-wrap: break-word; hyphens: auto;}
+.rm-matrix-cell { display: flex; flex-wrap: wrap; align-content: flex-start; align-items: flex-start; gap: 9px; min-height: 82px; }
+.roadmap-shell :is(.rm-matrix-pill, .rm-mobile-pill) { display: inline-flex; flex-direction: column; gap: 3px; max-width: 100%; min-height: 44px; padding: 8px 10px; border: 1px solid var(--theme); background: var(--theme-soft); color: var(--rm-ink); text-decoration: none; font-size: 15px; line-height: 1.3; }
+:is(.rm-matrix-pill, .rm-mobile-pill) small { color: var(--theme); font-size: 11px; font-weight: 600; }
+:is(.rm-matrix-pill, .rm-mobile-pill):hover, :is(.rm-matrix-pill, .rm-mobile-pill):focus-visible { outline: 2px solid var(--theme); outline-offset: 2px; }
+.rm-matrix-empty { font-size: 13px; color: var(--rm-muted); }
+.rm-mobile-board { display: none; }
+@media screen and (max-width: 600px) {
+  .rm-roadmap-matrix > .rm-matrix-scroll { display: none; }
+  .rm-mobile-board { display: block; }
+  .rm-mobile-board > section { border: 1px solid var(--rm-rule); margin-bottom: 20px; }
+  .roadmap-shell .rm-mobile-board h3 { margin: 0; padding: 14px; background: var(--rm-ink); color: var(--rm-ground); background: light-dark(var(--rm-ink), var(--rm-soft)); color: light-dark(var(--rm-ground), var(--rm-ink)); border-bottom: 2px solid var(--rm-ink); font: 600 24px/1.2 var(--rm-font-display, "Barlow Condensed", Barlow, sans-serif); }
+  .rm-mobile-stream { padding: 12px 14px 16px; }
+  .rm-mobile-stream + .rm-mobile-stream { border-top: 1px solid var(--rm-rule); }
+  .roadmap-shell .rm-mobile-stream h4 { margin: 0 0 10px; font-size: 14px; color: var(--rm-muted); }
+  .rm-mobile-items { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px; }
+}
+.rm-dependency-path { margin-block: 40px; --muted: var(--rm-muted); --now-bg: var(--rm-soft); --next-bg: var(--rm-soft); --later-bg: var(--rm-soft); --now: var(--rm-ink); --next: var(--rm-t5); --later: var(--rm-muted); }
+.rm-dependency-path .fig-scroll { overflow-x: auto; }
+.rm-dependency-path svg { display: block; width: 100%; min-width: 840px; height: auto; }
+.rm-dependency-path .spine { margin: 24px 0; padding: 20px; border: 1px solid var(--rm-rule); background: var(--rm-surface, var(--rm-ground)); }
+.rm-dependency-path .sv-node { fill: var(--rm-soft); stroke: var(--rm-muted); stroke-width: 1.2; }
+.rm-dependency-path .sv-node-gate { fill: var(--rm-t3-soft); stroke: var(--rm-t3); stroke-width: 1.2; stroke-dasharray: 4 3; }
+.rm-dependency-path .sv-node-hero { fill: var(--rm-t2-soft); stroke: var(--rm-t2); stroke-width: 1.8; }
+.rm-dependency-path .sv-label { font-family: var(--rm-font-display, "Barlow Condensed", Barlow, sans-serif); font-size: 15px; font-weight: 700; fill: var(--rm-ink); text-transform: uppercase; }
+.rm-dependency-path .sv-sub { font-family: var(--rm-font-body, Barlow, system-ui, sans-serif); font-size: 11px; fill: var(--rm-muted); }
+.rm-dependency-path .sv-col { font-family: var(--rm-font-display, "Barlow Condensed", Barlow, sans-serif); font-size: 12px; font-weight: 600; letter-spacing: 1px; }
+.rm-dependency-path .sv-edge { fill: none; stroke: var(--rm-muted); stroke-width: 1.2; }
+.rm-dependency-path .sv-edge-dash { stroke-dasharray: 4 3; }
+.rm-dependency-path .sv-elabel { font-family: var(--rm-font-body, Barlow, system-ui, sans-serif); font-size: 10px; fill: var(--rm-muted); paint-order: stroke; stroke: var(--rm-ground); stroke-width: 4px; }
+.rm-dependency-path svg a:focus-visible { outline: 2px solid var(--rm-ink); }
+.rm-visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.roadmap-shell .rm-gantt-region { overflow: auto; max-height: 820px; border: 1px solid var(--rm-ink); }
+.roadmap-shell .rm-gantt { min-width: 980px; }
+.roadmap-shell .rm-gantt-axis, .roadmap-shell .rm-gantt-row { display: grid; grid-template-columns: 280px minmax(0, 1fr); }
+.roadmap-shell .rm-gantt-axis { position: sticky; top: 0; z-index: 4; background: #181e23; color: #f2f4f5; }
+.roadmap-shell .rm-gantt-axis > strong { padding: 14px 16px; position: sticky; left: 0; background: #181e23; color: #f2f4f5; }
+.roadmap-shell .rm-gantt-calendar { display: grid; grid-template-columns: repeat(var(--month-count, 12), minmax(0, 1fr)); }
+.roadmap-shell .rm-gantt-calendar span { border: 1px solid #46505a; text-align: center; padding: 7px 0; color: inherit; background: transparent; }
+.roadmap-shell .rm-gantt-group { margin: 0; padding: 10px 16px; background: var(--rm-soft); color: var(--rm-ink); border-block: 1px solid var(--rm-rule); font: 600 19px var(--rm-font-display, "Barlow Condensed", Barlow, sans-serif); }
+.roadmap-shell .rm-gantt-row { min-height: 66px; border-bottom: 1px solid var(--rm-rule); }
+.roadmap-shell .rm-gantt-label { display: grid; grid-template-columns: minmax(0, 1fr) 44px; align-items: center; gap: 0 8px; padding: 6px 12px 6px 16px; position: sticky; left: 0; z-index: 2; background: var(--rm-panel); }
+.roadmap-shell .rm-gantt-label > a { font-size: 15px; font-weight: 500; line-height: 1.2; min-height: 28px; text-decoration: none; }
+.roadmap-shell .rm-gantt-label .rm-theme-tag { grid-column: 2; grid-row: 1 / 3; width: 44px; min-height: 44px; padding: 0; border-radius: 0; justify-content: center; font-size: 12px; }
+.rm-gantt-status { grid-column: 1; font-size: 11px; line-height: 1.3; color: var(--rm-muted); }
+.roadmap-shell .rm-gantt-track { min-height: 66px; background-size: calc(100% / var(--month-count, 12)) 100%; }
+.roadmap-shell .rm-gantt-bar { top: 11px; height: 44px; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.roadmap-shell .rm-gantt-unscheduled { display: inline-flex; align-items: center; min-height: 44px; margin: 11px 12px; padding: 0 10px; background: var(--rm-panel); color: var(--rm-muted); font-size: 13px; text-decoration: underline; text-underline-offset: 3px; }
+.roadmap-shell .rm-gantt-theme-lanes { --rm-lane-width: 200px; min-width: 1120px; }
+.roadmap-shell .rm-gantt-theme-lanes :is(.rm-gantt-axis, .rm-gantt-lane) { display: grid; grid-template-columns: var(--rm-lane-width) minmax(0, 1fr); }
+.rm-gantt-lane { border-bottom: 1px solid var(--rm-rule); }
+.rm-gantt-lane-label { position: sticky; left: 0; z-index: 2; min-width: 0; padding: 20px 16px; background: var(--theme-soft); color: var(--theme); border-right: 1px solid var(--theme); }
+.rm-gantt-lane-label > div { position: sticky; top: 100px; }
+.roadmap-shell .rm-gantt-lane-label h3 { margin: 0; color: inherit; font: 600 25px/1.1 var(--rm-font-display, "Barlow Condensed", Barlow, sans-serif); text-transform: uppercase; overflow-wrap: anywhere; }
+.roadmap-shell .rm-gantt-lane-label button { display: block; width: 100%; min-height: 44px; padding: 0; border: 0; border-radius: 0; background: transparent; color: inherit; font: inherit; text-align: left; text-transform: inherit; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.roadmap-shell .rm-gantt-lane-label button[aria-pressed="true"] { outline: 2px solid currentColor; outline-offset: 5px; }
+.roadmap-shell .rm-gantt-lane-label p { margin-top: 12px; font-size: 13px; color: inherit; }
+.rm-gantt-lane-body { min-width: 0; }
+.roadmap-shell .rm-gantt-theme-lanes .rm-gantt-track { display: grid; grid-template-columns: minmax(0, 1fr); min-height: 0; border-bottom: 1px solid var(--rm-rule); }
+.roadmap-shell .rm-gantt-theme-lanes .rm-gantt-row { display: grid; grid-template-columns: minmax(0, 1fr); grid-area: 1 / 1; min-width: 0; min-height: 0; border: 0; pointer-events: none; }
+.roadmap-shell .rm-gantt-theme-lanes .rm-gantt-bar { position: static; left: auto; top: auto; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 5px; box-sizing: border-box; width: var(--duration); height: auto; min-height: 90px; margin: 8px 0 8px var(--start); padding: 10px; background: var(--theme-soft); white-space: normal; overflow: visible; text-overflow: clip; pointer-events: auto; }
+.rm-gantt-theme-lanes .rm-gantt-title { font-size: 15px; font-weight: 600; line-height: 1.25; overflow-wrap: anywhere; }
+.rm-gantt-theme-lanes .rm-gantt-status { font-size: 12px; font-weight: 400; line-height: 1.4; color: var(--theme); overflow-wrap: anywhere; }
+.rm-gantt-secondary, .rm-gantt-window-note { font-size: 12px; font-weight: 400; line-height: 1.4; color: var(--theme); }
+.rm-gantt-theme-lanes .rm-gantt-bar.is-scenario { border-style: dashed; }
+.rm-gantt-undated { padding: 16px; background: var(--rm-panel); border-top: 1px dashed var(--rm-rule); }
+.roadmap-shell .rm-gantt-undated > p { margin-bottom: 10px; color: var(--rm-muted); font-size: 13px; }
+.rm-gantt-undated-items { display: flex; flex-wrap: wrap; gap: 12px; }
+.roadmap-shell .rm-gantt-undated-items .rm-gantt-row { flex: 0 1 340px; grid-area: auto; }
+.roadmap-shell .rm-gantt-theme-lanes .rm-gantt-unscheduled { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; min-height: 90px; margin: 0; padding: 12px; border: 1px solid var(--theme); background: var(--theme-soft); color: var(--theme); text-decoration: none; pointer-events: auto; }
+.rm-gantt-theme-lanes :is(a, button):focus-visible { outline: 2px solid var(--theme, var(--rm-ink)); outline-offset: 3px; }
+.roadmap-shell { --rm-completed-bg: #f0f1f2; --rm-completed-ink: #596169; --rm-completed-rule: #c5c9cc; --rm-completed-hover: #e7e9eb; --rm-completed-badge: #dfe3e6; }
+:root[data-theme="dark"] .roadmap-shell { --rm-completed-bg: #25292d; --rm-completed-ink: #b3b9bf; --rm-completed-rule: #50575d; --rm-completed-hover: #2d3237; --rm-completed-badge: #3a4249; }
+.roadmap-shell :is(.rm-matrix-pill, .rm-mobile-pill, .rm-gantt-row, .rm-item)[data-completion-state] { --theme: var(--rm-completed-ink); --theme-soft: var(--rm-completed-bg); }
+.roadmap-shell :is(.rm-matrix-pill, .rm-mobile-pill, .rm-item)[data-completion-state], .roadmap-shell .rm-gantt-row[data-completion-state] :is(.rm-gantt-bar, .rm-gantt-unscheduled) { background: var(--rm-completed-bg); border-color: var(--rm-completed-rule); color: var(--rm-completed-ink); box-shadow: none; }
+.roadmap-shell .rm-completion-label { display: inline-flex; align-items: center; gap: 4px; padding: 2px 5px; margin-block: 2px; background: var(--rm-completed-badge); color: var(--rm-completed-ink); font-size: 12px; font-weight: 600; line-height: 1.3; }
+.roadmap-shell .rm-item > summary .rm-completion-status { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.roadmap-shell .rm-item > summary .rm-completion-remaining { margin: 0; }
+.rm-completion-icon { flex: 0 0 16px; }
+.roadmap-shell .rm-gantt-row .rm-completion-label { display: block; }
+.rm-gantt-row .rm-completion-icon { display: inline-block; vertical-align: -3px; margin-right: 4px; }
+.rm-completion-remaining { display: block; margin-top: 4px; font-size: 12px; font-weight: 400; color: var(--rm-completed-ink); }
+.roadmap-shell :is(.rm-matrix-pill, .rm-mobile-pill)[data-completion-state]:hover, .roadmap-shell .rm-gantt-row[data-completion-state] a:hover { background: var(--rm-completed-hover); outline: none; }
+.roadmap-shell :is(.rm-matrix-pill, .rm-mobile-pill)[data-completion-state]:focus-visible, .roadmap-shell .rm-gantt-row[data-completion-state] a:focus-visible { outline: 2px solid var(--rm-ink); outline-offset: 3px; }
+@media print {
+  .roadmap-shell :is(:is(.rm-matrix-pill, .rm-mobile-pill), .rm-gantt-row, .rm-item)[data-completion-state] { --rm-completed-bg: #f1f1f1; --rm-completed-ink: #444; --rm-completed-rule: #999; }
+  .roadmap-shell .rm-gantt-theme-lanes { --rm-lane-width: 140px; min-width: 0; }
+  .roadmap-shell :is([data-roadmap-lane], [data-roadmap-track])[hidden] { display: grid !important; }
+  .rm-gantt-lane-label, .rm-gantt-lane-label > div { position: static; }
+  .roadmap-shell .rm-gantt-region { max-height: none; overflow: visible; }
+  .roadmap-shell .rm-gantt { min-width: 0; }
+  .roadmap-shell .rm-gantt-axis, .roadmap-shell .rm-gantt-label { position: static; }
+  .roadmap-shell .rm-gantt-axis, .roadmap-shell .rm-gantt-row { grid-template-columns: 180px minmax(0, 1fr); }
+}
+@media (max-width: 720px) {
+  .roadmap-shell .rm-gantt-theme-lanes { --rm-lane-width: 132px; }
+  .rm-gantt-lane-label { padding: 16px 10px; }
+  .roadmap-shell .rm-gantt-lane-label h3 { font-size: 21px; }
+  .roadmap-shell .rm-gantt-axis, .roadmap-shell .rm-gantt-row { grid-template-columns: 176px minmax(0, 1fr); }
+  .roadmap-shell .rm-gantt-label { padding-left: 10px; }
+  .roadmap-shell .rm-gantt-label > a { font-size: 13px; }
+  .rm-matrix-key { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rm-matrix-key > strong { grid-column: 1 / -1; }
+  .roadmap-shell .rm-matrix-theme { font-size: 16px; }
+  .rm-structure-heading > span { margin-left: 0; }
+  .rm-dependency-path .spine { padding: 12px; }
+}
+/* Freshness: age line on every dated block, a Stale badge past its kind's maximum age, and the strip listing them. */
+.fz-badge { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 8px 0 0; font-size: 12px; color: var(--rm-muted, #56625d); }
+.fz-badge time { font-variant-numeric: tabular-nums; }
+.fz-stale { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 4px; background: var(--rm-warn-bg, #f7efe1); color: var(--rm-warn, #804812); font-size: 12px; font-weight: 700; letter-spacing: .02em; }
+.fz-stale[hidden] { display: none; }
+.fz-carried { font-style: italic; }
+.fz-badge.is-superseded { font-style: normal; }
+[data-stale] > .fz-badge, [data-stale] .fz-badge { color: var(--rm-warn, #804812); }
+.fz-strip { margin: 16px 0 0; padding: 12px 16px; border: 1px solid var(--rm-warn, #804812); background: var(--rm-warn-bg, #f7efe1); color: var(--rm-ink, #1c2321); font-size: 14px; }
+.fz-strip[hidden] { display: none; }
+.fz-strip p { margin: 0; }
+.fz-strip strong { color: var(--rm-warn, #804812); }
+.fz-strip ul { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 8px 0 0; padding: 0; list-style: none; }
+.fz-strip li span { color: var(--rm-muted, #56625d); font-size: 12px; }
+.fz-strip a { color: var(--rm-link, #245d94); }
+@media print { .fz-strip, .fz-stale { print-color-adjust: exact; } }
+/* C4 architecture views (render-c4.mjs). Uses the host's --rm-* tokens; light and dark follow the host.
+   Form carries the meaning, not hue: a person has a head, a store is a cylinder, an outside system is filled
+   and dashed, a planned part is dashed and says so. The one accent is the link colour on what opens. */
+.c4-section { margin: 48px 0; display: grid; gap: 20px; min-width: 0; }
+.c4-section > .fz-badge { margin: -8px 0 0; }
+.c4-lede { color: var(--rm-muted); margin: 0; max-width: 72ch; }
+.c4-levels ol { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; counter-reset: c4-level; }
+.c4-levels li { counter-increment: c4-level; display: flex; }
+.c4-levels a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 16px; border: 1px solid var(--rm-rule); border-radius: 999px; background: var(--rm-panel); color: var(--rm-ink); font-size: 15px; font-weight: 500; text-decoration: none; }
+.c4-levels a::before { content: counter(c4-level); font: 600 12px var(--rm-font-mono, ui-monospace, monospace); color: var(--rm-muted); }
+.c4-levels a:hover { border-color: var(--rm-link); }
+.c4-live .c4-levels a[aria-current="true"] { background: var(--rm-ink); border-color: var(--rm-ink); color: var(--rm-ground, var(--rm-panel)); }
+.c4-live .c4-levels a[aria-current="true"]::before { color: inherit; }
+.c4-levels a:focus-visible, .c4-scroll:focus-visible, .c4-table-region:focus-visible { outline: 2px solid var(--rm-focus, var(--rm-link)); outline-offset: 2px; }
+.c4-level { display: grid; gap: 14px; min-width: 0; padding-top: 12px; }
+.c4-level + .c4-level { border-top: 1px solid var(--rm-rule); margin-top: 16px; padding-top: 28px; }
+.c4-live .c4-level + .c4-level { border-top: 0; margin-top: 0; padding-top: 12px; }
+.c4-level[hidden] { display: none; }
+.c4-level > h3 { margin: 0; font-size: 22px; line-height: 1.2; }
+.c4-level > h3[tabindex="-1"]:focus, .roadmap-shell .c4-level > h3[tabindex="-1"]:focus-visible { outline: none; }
+.c4-question { margin: 0; color: var(--rm-muted); max-width: 72ch; }
+.c4-figure { margin: 0; display: grid; gap: 10px; min-width: 0; }
+.c4-scroll { overflow-x: auto; border: 1px solid var(--rm-rule); background: var(--rm-panel); padding: 8px; scrollbar-color: var(--rm-muted) var(--rm-soft); }
+.c4-diagram { display: block; width: 100%; height: auto; margin-inline: auto; color: var(--rm-ink); } /* min/max width set inline from the layout */
+.c4-hint { display: none; margin: 0; font-size: 13px; color: var(--rm-muted); }
+.c4-overflows > .c4-hint { display: block; }
+.c4-places { margin: 0 0 12px; padding: 0; list-style: none; font-size: 14px; }
+.c4-places li { display: flex; flex-wrap: wrap; gap: 4px 10px; justify-content: space-between; padding: 8px 0; border-top: 1px solid var(--rm-rule); }
+.c4-figure figcaption { font-size: 14px; color: var(--rm-muted); max-width: 80ch; }
+/* svg parts */
+.c4-boundary path { fill: none; stroke: var(--rm-muted); stroke-width: 1.2; stroke-dasharray: 7 5; stroke-linejoin: round; }
+.c4-boundary text { font-size: 12.5px; font-weight: 600; fill: var(--rm-muted); }
+.c4-box { fill: var(--rm-panel); stroke: var(--rm-ink); stroke-width: 1.5; }
+.c4-box-lid { fill: none; stroke: var(--rm-ink); stroke-width: 1.5; }
+.c4-system .c4-box { stroke-width: 2.6; }
+.c4-external .c4-box { fill: var(--rm-soft); stroke: var(--rm-muted); stroke-dasharray: 2 3; }
+.c4-person .c4-box { fill: var(--rm-soft); }
+.c4-planned .c4-box, .c4-planned .c4-box-lid { stroke-dasharray: 6 4; }
+.c4-name { font-size: 15.5px; font-weight: 600; fill: var(--rm-ink); }
+.c4-meta { font-size: 11.5px; fill: var(--rm-muted); }
+.c4-desc { font-size: 12.5px; fill: var(--rm-ink); }
+.c4-open { font-size: 12.5px; font-weight: 600; fill: var(--rm-link); text-decoration: underline; }
+.c4-plan { font-size: 12px; font-weight: 600; fill: var(--rm-muted); }
+.c4-diagram a { cursor: pointer; }
+.c4-diagram a:hover .c4-box { stroke: var(--rm-link); }
+.c4-edge { stroke: var(--rm-ink); stroke-width: 1.4; fill: none; }
+.c4-async { stroke-dasharray: 6 4; }
+.c4-arrow path { fill: var(--rm-ink); }
+.c4-badge circle { fill: var(--rm-ink); stroke: var(--rm-panel); stroke-width: 2; }
+.c4-num { font: 600 11.5px var(--rm-font-mono, ui-monospace, monospace); fill: var(--rm-panel); }
+.c4-elabel { font-size: 12px; fill: var(--rm-ink); paint-order: stroke; stroke: var(--rm-panel); stroke-width: 4px; stroke-linejoin: round; }
+/* the same facts in words */
+.c4-key h4 { margin: 0 0 8px; font-size: 14px; font-weight: 600; }
+.c4-rels { margin: 0; padding: 0; list-style: none; counter-reset: c4-rel; columns: 2 380px; column-gap: 40px; font-size: 14px; }
+.c4-rels li { counter-increment: c4-rel; display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; gap: 4px 10px; align-items: start; padding: 8px 0; border-top: 1px solid var(--rm-rule); break-inside: avoid; }
+.c4-rels li::before { content: counter(c4-rel); display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--rm-ink); color: var(--rm-panel); font: 600 11.5px var(--rm-font-mono, ui-monospace, monospace); }
+.c4-tech { color: var(--rm-muted); font-size: 12.5px; white-space: nowrap; }
+.c4-tech::before { content: "· "; }
+.c4-refs { display: inline-flex; flex-wrap: wrap; gap: 4px; }
+.c4-ref { display: inline-flex; align-items: center; justify-content: center; min-width: 28px; min-height: 24px; padding: 0 5px; border: 1px solid var(--rm-rule); border-radius: 4px; font: 500 11.5px var(--rm-font-mono, ui-monospace, monospace); color: var(--rm-link); text-decoration: none; }
+.c4-ref:hover { border-color: var(--rm-link); }
+.c4-elements > summary { min-height: 44px; display: flex; align-items: center; font-weight: 600; font-size: 14px; cursor: pointer; }
+.c4-table-region { overflow-x: auto; max-width: 100%; }
+.c4-table { border-collapse: collapse; width: 100%; text-align: left; font-size: 14px; }
+.c4-table th, .c4-table td { padding: 10px 16px 10px 0; border-bottom: 1px solid var(--rm-rule); vertical-align: top; }
+.c4-table thead th { color: var(--rm-muted); font-size: 12px; font-weight: 500; }
+.c4-table tbody th { font-weight: 600; min-width: 150px; }
+.c4-table small { display: block; color: var(--rm-muted); font-size: 12.5px; margin-top: 3px; }
+.c4-legend { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 0; font-size: 13px; color: var(--rm-muted); }
+.c4-legend span { display: inline-flex; align-items: center; gap: 8px; }
+.c4-sw { width: 22px; height: 13px; border-radius: 3px; border: 1.5px solid var(--rm-ink); background: var(--rm-panel); display: inline-block; }
+.c4-sw-person { border-radius: 7px; background: var(--rm-soft); }
+.c4-sw-store { border-radius: 50% / 28%; }
+.c4-sw-outside { border: 1.5px dotted var(--rm-muted); background: var(--rm-soft); }
+.c4-sw-planned { border-style: dashed; }
+.c4-sw-async { height: 0; border: 0; border-top: 1.5px dashed var(--rm-ink); border-radius: 0; background: none; }
+.c4-gaps, .c4-sources { border-top: 1px solid var(--rm-rule); padding-top: 20px; }
+.c4-gaps h3, .c4-sources h3 { margin: 0 0 8px; font-size: 17px; }
+.c4-gaps ul { margin: 0; padding-left: 18px; display: grid; gap: 8px; font-size: 14px; max-width: 86ch; }
+.c4-sources p { margin: 0 0 8px; color: var(--rm-muted); font-size: 14px; max-width: 80ch; }
+.c4-sources ol { margin: 0; padding: 0; list-style: none; counter-reset: c4-src; columns: 2 380px; column-gap: 40px; font-size: 14px; }
+.c4-sources li { counter-increment: c4-src; padding: 8px 0 8px 40px; position: relative; border-top: 1px solid var(--rm-rule); break-inside: avoid; scroll-margin-top: 80px; }
+.c4-sources li::before { content: "S" counter(c4-src); position: absolute; left: 0; top: 9px; font: 500 11.5px var(--rm-font-mono, ui-monospace, monospace); color: var(--rm-muted); }
+.c4-sources li:target { background: var(--rm-soft); }
+.c4-sources code { display: block; font-size: 12px; color: var(--rm-muted); overflow-wrap: anywhere; }
+.c4-sources small { display: block; color: var(--rm-muted); font-size: 12px; }
+@media (max-width: 540px) { .c4-rels li { grid-template-columns: 26px minmax(0, 1fr); } .c4-rels .c4-refs { grid-column: 2; } .c4-levels a { padding-inline: 13px; font-size: 14px; } }
+@media print { .c4-levels, .c4-hint { display: none !important; } .c4-level[hidden] { display: grid !important; } .roadmap-shell .c4-level[hidden] { display: grid !important; } .c4-level { break-inside: avoid; } .c4-scroll { overflow: visible; border: 0; } .c4-diagram { min-width: 0 !important; } .c4-elements > summary { display: none; } }
+body{margin:0}</style></head><body><div class="roadmap-shell"><main class="rm-container"><aside class="fz-strip" id="freshness-strip" aria-labelledby="freshness-strip-title" hidden><p id="freshness-strip-title"><strong>Stale</strong> <span class="fz-count">0 blocks are older than their kind allows</span></p><ul></ul></aside><section class="c4-section" id="architecture-c4" data-kind="architecture" data-observed-on="2026-08-20" data-max-age-days="30" data-freshness-label="Saltmarsh architecture" data-section-family="c4-architecture" aria-labelledby="architecture-heading"><div class="rm-structure-heading"><h2 id="architecture-heading">Saltmarsh architecture</h2><p>Saltmarsh, drawn from 4 sources.</p></div><p class="fz-badge" data-freshness-for="architecture-c4"><span class="fz-age">Observed <time datetime="2026-08-20">2026-08-20</time></span><strong class="fz-stale" hidden>Stale</strong></p><p class="c4-lede">Read from the compose file, the API code and the tracker on 2026-08-20.</p><nav class="c4-levels" aria-label="Diagram level"><ol><li><a href="#architecture-context" aria-current="true">System context</a></li><li><a href="#architecture-containers">Containers</a></li></ol></nav><section class="c4-level" id="architecture-context" data-c4-level="context" aria-labelledby="architecture-context-heading"><h3 id="architecture-context-heading">System context</h3><p class="c4-question">Who uses it, and which outside systems does it depend on?</p><figure class="c4-figure"><div class="c4-scroll" role="region" aria-label="System context diagram. Scrolls sideways on a narrow screen." tabindex="0"><svg class="c4-diagram" viewBox="0 0 300 476" style="min-width:216px;max-width:300px" role="img" aria-label="System context diagram: 2 elements, 1 person, 1 relationship. The numbered list after the diagram gives every relationship in words."><defs><marker id="architecture-context-arrow" class="c4-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z"/></marker></defs><line class="c4-edge" x1="150.0" y1="192.0" x2="150.0" y2="284.0" marker-end="url(#architecture-context-arrow)"/><g class="c4-node c4-person"><circle class="c4-box" cx="150" cy="40" r="15"/><rect class="c4-box" x="44" y="52" width="212" height="140" rx="22"/><text class="c4-name" x="150" y="101.5" text-anchor="middle">Member</text><text class="c4-meta" x="150" y="118.5" text-anchor="middle">[Person]</text><text class="c4-desc" x="150" y="138.5" text-anchor="middle">Browses seed listings and</text><text class="c4-desc" x="150" y="154.5" text-anchor="middle">reserves a packet.</text></g><a href="#architecture-containers" tabindex="-1" aria-hidden="true"><g class="c4-node c4-system"><rect class="c4-box" x="44" y="284" width="212" height="148" rx="8"/><text class="c4-name" x="150" y="335.5" text-anchor="middle">Saltmarsh</text><text class="c4-meta" x="150" y="352.5" text-anchor="middle">[Software system]</text><text class="c4-desc" x="150" y="372.5" text-anchor="middle">A seed-swap catalogue.</text><text class="c4-open" x="150" y="392.5" text-anchor="middle">Open containers</text></g></a><g class="c4-badge"><circle cx="150.0" cy="238.0" r="11"/><text class="c4-num" x="150.0" y="242.0" text-anchor="middle">1</text></g></svg></div><p class="c4-hint">Scroll the diagram sideways to see all of it. The list below says the same in words.</p></figure><div class="c4-key"><h4>Relationships, by number</h4><ol class="c4-rels"><li><span class="c4-rel"><strong>Member</strong> to <strong>Saltmarsh</strong>: browses and reserves</span> <span class="c4-refs"><a class="c4-ref" href="#architecture-source-readme" title="Project README">S1</a></span></li></ol></div><details class="c4-elements"><summary>2 elements on this diagram, with sources</summary><div class="c4-table-region" role="region" aria-label="System context elements" tabindex="0"><table class="c4-table"><thead><tr><th scope="col">Element</th><th scope="col">Kind</th><th scope="col">What it does</th><th scope="col">Sources</th></tr></thead><tbody><tr><th scope="row">Member</th><td>Person</td><td>Browses seed listings and reserves a packet.</td><td class="c4-refs"><a class="c4-ref" href="#architecture-source-readme" title="Project README">S1</a></td></tr><tr><th scope="row">Saltmarsh</th><td>Software system</td><td>A seed-swap catalogue.<small><a href="#architecture-containers">Open containers of Saltmarsh</a></small></td><td class="c4-refs"><a class="c4-ref" href="#architecture-source-readme" title="Project README">S1</a><a class="c4-ref" href="#architecture-source-compose" title="Compose file">S2</a></td></tr></tbody></table></div></details></section><section class="c4-level" id="architecture-containers" data-c4-level="container" aria-labelledby="architecture-containers-heading"><h3 id="architecture-containers-heading">Containers</h3><p class="c4-question">Which separately running parts make it up, and how do they talk?</p><figure class="c4-figure"><div class="c4-scroll" role="region" aria-label="Containers diagram. Scrolls sideways on a narrow screen." tabindex="0"><svg class="c4-diagram" viewBox="0 0 580 956" style="min-width:418px;max-width:580px" role="img" aria-label="Containers diagram: 5 elements, 1 person, 4 relationships. The numbered list after the diagram gives every relationship in words."><defs><marker id="architecture-containers-arrow" class="c4-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z"/></marker></defs><g class="c4-boundary"><path d="M162 270 H418 V446 H558 V686 H418 V946 H162 V686 H22 V446 H162 V270 Z"/><text x="174" y="936">Saltmarsh</text></g><line class="c4-edge" x1="290.0" y1="192.0" x2="290.0" y2="284.0" marker-end="url(#architecture-containers-arrow)"/><line class="c4-edge" x1="290.0" y1="432.0" x2="150.0" y2="524.0" marker-end="url(#architecture-containers-arrow)"/><line class="c4-edge" x1="150.0" y1="672.0" x2="290.0" y2="764.0" marker-end="url(#architecture-containers-arrow)"/><line class="c4-edge" x1="256.0" y1="598.0" x2="324.0" y2="598.0" marker-end="url(#architecture-containers-arrow)"/><g class="c4-node c4-person"><circle class="c4-box" cx="290" cy="40" r="15"/><rect class="c4-box" x="184" y="52" width="212" height="140" rx="22"/><text class="c4-name" x="290" y="101.5" text-anchor="middle">Member</text><text class="c4-meta" x="290" y="118.5" text-anchor="middle">[Person]</text><text class="c4-desc" x="290" y="138.5" text-anchor="middle">Browses seed listings and</text><text class="c4-desc" x="290" y="154.5" text-anchor="middle">reserves a packet.</text></g><g class="c4-node c4-container"><rect class="c4-box" x="184" y="284" width="212" height="148" rx="8"/><text class="c4-name" x="290" y="345.5" text-anchor="middle">Site</text><text class="c4-meta" x="290" y="362.5" text-anchor="middle">[Container: static site]</text><text class="c4-desc" x="290" y="382.5" text-anchor="middle">Pages members browse.</text></g><g class="c4-node c4-container"><rect class="c4-box" x="44" y="524" width="212" height="148" rx="8"/><text class="c4-name" x="150" y="577.5" text-anchor="middle">API</text><text class="c4-meta" x="150" y="594.5" text-anchor="middle">[Container: Node]</text><text class="c4-desc" x="150" y="614.5" text-anchor="middle">Lists and reserves seed</text><text class="c4-desc" x="150" y="630.5" text-anchor="middle">packets.</text></g><g class="c4-node c4-container c4-planned"><rect class="c4-box" x="324" y="524" width="212" height="148" rx="8"/><text class="c4-name" x="430" y="567.5" text-anchor="middle">Search</text><text class="c4-meta" x="430" y="584.5" text-anchor="middle">[Container]</text><text class="c4-desc" x="430" y="604.5" text-anchor="middle">Would index listings for</text><text class="c4-desc" x="430" y="620.5" text-anchor="middle">full-text search.</text><text class="c4-plan" x="430" y="640.5" text-anchor="middle">Planned · SYN-7</text></g><g class="c4-node c4-store"><path class="c4-box" d="M184 773 a106 9 0 0 1 212 0 v130 a106 9 0 0 1 -212 0 z"/><path class="c4-box-lid" d="M184 773 a106 9 0 0 0 212 0"/><text class="c4-name" x="290" y="825.5" text-anchor="middle">Catalogue</text><text class="c4-meta" x="290" y="842.5" text-anchor="middle">[Data store: SQLite file]</text><text class="c4-desc" x="290" y="862.5" text-anchor="middle">Listings and reservations.</text></g><g class="c4-badge"><circle cx="290.0" cy="238.0" r="11"/><text class="c4-num" x="290.0" y="242.0" text-anchor="middle">1</text><text class="c4-elabel" x="307.0" y="242.0">browses and reserves</text></g><g class="c4-badge"><circle cx="220.0" cy="478.0" r="11"/><text class="c4-num" x="220.0" y="482.0" text-anchor="middle">2</text><text class="c4-elabel" x="237.0" y="482.0">lists, reserves</text></g><g class="c4-badge"><circle cx="220.0" cy="718.0" r="11"/><text class="c4-num" x="220.0" y="722.0" text-anchor="middle">3</text><text class="c4-elabel" x="237.0" y="722.0">reads and writes</text></g><g class="c4-badge"><circle cx="290.0" cy="598.0" r="11"/><text class="c4-num" x="290.0" y="602.0" text-anchor="middle">4</text></g></svg></div><p class="c4-hint">Scroll the diagram sideways to see all of it. The list below says the same in words.</p></figure><div class="c4-key"><h4>Relationships, by number</h4><ol class="c4-rels"><li><span class="c4-rel"><strong>Member</strong> to <strong>Site</strong>: browses and reserves <span class="c4-tech">HTTPS</span></span> <span class="c4-refs"><a class="c4-ref" href="#architecture-source-readme" title="Project README">S1</a></span></li><li><span class="c4-rel"><strong>Site</strong> to <strong>API</strong>: lists, reserves <span class="c4-tech">JSON over HTTP</span></span> <span class="c4-refs"><a class="c4-ref" href="#architecture-source-compose" title="Compose file">S2</a><a class="c4-ref" href="#architecture-source-server" title="API server">S3</a></span></li><li><span class="c4-rel"><strong>API</strong> to <strong>Catalogue</strong>: reads and writes <span class="c4-tech">SQL</span></span> <span class="c4-refs"><a class="c4-ref" href="#architecture-source-server" title="API server">S3</a></span></li><li><span class="c4-rel"><strong>API</strong> to <strong>Search</strong>: indexes listings, planned</span> <span class="c4-refs"><a class="c4-ref" href="#architecture-source-tracker" title="Tracker export">S4</a></span></li></ol></div><details class="c4-elements"><summary>5 elements on this diagram, with sources</summary><div class="c4-table-region" role="region" aria-label="Containers elements" tabindex="0"><table class="c4-table"><thead><tr><th scope="col">Element</th><th scope="col">Kind</th><th scope="col">What it does</th><th scope="col">Sources</th></tr></thead><tbody><tr><th scope="row">Member</th><td>Person</td><td>Browses seed listings and reserves a packet.</td><td class="c4-refs"><a class="c4-ref" href="#architecture-source-readme" title="Project README">S1</a></td></tr><tr><th scope="row">Site</th><td>Container<small>static site</small></td><td>Pages members browse.</td><td class="c4-refs"><a class="c4-ref" href="#architecture-source-compose" title="Compose file">S2</a></td></tr><tr><th scope="row">API</th><td>Container<small>Node</small></td><td>Lists and reserves seed packets.</td><td class="c4-refs"><a class="c4-ref" href="#architecture-source-compose" title="Compose file">S2</a><a class="c4-ref" href="#architecture-source-server" title="API server">S3</a></td></tr><tr><th scope="row">Search</th><td>Container</td><td>Would index listings for full-text search.<small>Planned, not running: SYN-7.</small></td><td class="c4-refs"><a class="c4-ref" href="#architecture-source-tracker" title="Tracker export">S4</a></td></tr><tr><th scope="row">Catalogue</th><td>Data store<small>SQLite file</small></td><td>Listings and reservations.</td><td class="c4-refs"><a class="c4-ref" href="#architecture-source-compose" title="Compose file">S2</a><a class="c4-ref" href="#architecture-source-server" title="API server">S3</a></td></tr></tbody></table></div></details></section><p class="c4-legend" aria-hidden="true"><span><i class="c4-sw c4-sw-person"></i>Person</span><span><i class="c4-sw c4-sw-inside"></i>Inside the system</span><span><i class="c4-sw c4-sw-store"></i>Data store</span><span><i class="c4-sw c4-sw-outside"></i>Outside it</span><span><i class="c4-sw c4-sw-planned"></i>Planned</span><span><i class="c4-sw c4-sw-async"></i>Asynchronous</span></p><section class="c4-gaps" aria-labelledby="architecture-gaps-heading"><h3 id="architecture-gaps-heading">Not drawn, and why</h3><ul><li><strong>Where the services run in production.</strong> The repo has a compose file and no deploy configuration. No deployment view was drawn. <span class="c4-refs"><a class="c4-ref" href="#architecture-source-compose" title="Compose file">S2</a></span></li></ul></section><section class="c4-sources" aria-labelledby="architecture-sources-heading"><h3 id="architecture-sources-heading">Sources</h3><p>Every box and arrow above cites what it was read from. A record is a file, configuration or tracker entry; an anecdote is a note or recollection and is marked.</p><ol><li id="architecture-source-readme"><strong>Project README</strong> <code>README.md</code><small>record · read 2026-08-20</small></li><li id="architecture-source-compose"><strong>Compose file</strong> <code>docker-compose.yml</code><small>record · read 2026-08-20</small></li><li id="architecture-source-server"><strong>API server</strong> <code>api/server.js</code><small>record · read 2026-08-20</small></li><li id="architecture-source-tracker"><strong>Tracker export</strong> <code>tracker.json: SYN-7</code><small>record · read 2026-08-20</small></li></ol></section><script type="application/json" id="architecture-c4-model" data-c4-model>{"title":"Saltmarsh architecture","lede":"Read from the compose file, the API code and the tracker on 2026-08-20.","observedOn":"2026-08-20","system":"saltmarsh","sources":[{"id":"readme","label":"Project README","kind":"record","observedAt":"2026-08-20","locator":"README.md"},{"id":"compose","label":"Compose file","kind":"record","observedAt":"2026-08-20","locator":"docker-compose.yml"},{"id":"server","label":"API server","kind":"record","observedAt":"2026-08-20","locator":"api/server.js"},{"id":"tracker","label":"Tracker export","kind":"record","observedAt":"2026-08-20","locator":"tracker.json: SYN-7"}],"elements":[{"id":"member","kind":"person","name":"Member","description":"Browses seed listings and reserves a packet.","sourceRefs":["readme"]},{"id":"saltmarsh","kind":"system","name":"Saltmarsh","description":"A seed-swap catalogue.","sourceRefs":["readme","compose"]},{"id":"site","kind":"container","parent":"saltmarsh","name":"Site","tech":"static site","description":"Pages members browse.","sourceRefs":["compose"]},{"id":"api","kind":"container","parent":"saltmarsh","name":"API","tech":"Node","description":"Lists and reserves seed packets.","sourceRefs":["compose","server"]},{"id":"db","kind":"store","parent":"saltmarsh","name":"Catalogue","tech":"SQLite file","description":"Listings and reservations.","sourceRefs":["compose","server"]},{"id":"search","kind":"container","parent":"saltmarsh","name":"Search","description":"Would index listings for full-text search.","planned":true,"tag":"SYN-7","sourceRefs":["tracker"]}],"relationships":[{"from":"member","to":"saltmarsh","label":"browses and reserves","sourceRefs":["readme"]},{"from":"member","to":"site","label":"browses and reserves","tech":"HTTPS","sourceRefs":["readme"]},{"from":"site","to":"api","label":"lists, reserves","tech":"JSON over HTTP","sourceRefs":["compose","server"]},{"from":"api","to":"db","label":"reads and writes","tech":"SQL","sourceRefs":["server"]},{"from":"api","to":"search","label":"indexes listings, planned","sourceRefs":["tracker"]}],"views":[{"id":"context","level":"context","scope":"saltmarsh","rows":[["member"],["saltmarsh"]]},{"id":"containers","level":"container","scope":"saltmarsh","rows":[["member"],["site"],["api","search"],["db"]]}],"gaps":[{"claim":"Where the services run in production.","reason":"The repo has a compose file and no deploy configuration. No deployment view was drawn.","sourceRefs":["compose"]}]}</script></section></main></div><script>(()=>{document.querySelectorAll(".c4-section:not([data-c4-ready])").forEach(sec=>{sec.dataset.c4Ready="1";const levels=[...sec.querySelectorAll(".c4-level")],links=[...sec.querySelectorAll(".c4-levels a")];if(!levels.length)return;const centre=lvl=>{const sc=lvl.querySelector(".c4-scroll");if(!sc||!sc.clientWidth)return;const over=sc.scrollWidth>sc.clientWidth+1;sc.parentNode.classList.toggle("c4-overflows",over);if(over&&!sc.dataset.c4Centred){sc.dataset.c4Centred="1";sc.scrollLeft=(sc.scrollWidth-sc.clientWidth)/2;}};const again=()=>{const lvl=levels.find(l=>!l.hidden);if(lvl)centre(lvl);};document.addEventListener("roadmap:viewchange",again);window.addEventListener("resize",again);const show=(lvl,focus)=>{levels.forEach(l=>{l.hidden=l!==lvl;});centre(lvl);links.forEach(a=>{if(a.getAttribute("href")==="#"+lvl.id)a.setAttribute("aria-current","true");else a.removeAttribute("aria-current");});if(focus){const h=lvl.querySelector("h3");h.tabIndex=-1;h.focus({preventScroll:true});sec.querySelector(".c4-levels").scrollIntoView({block:"nearest"});}};const owner=el=>{const lvl=el&&el.closest&&el.closest(".c4-level");return lvl&&sec.contains(lvl)?lvl:null;};const fromHash=()=>{let t=null;try{t=document.getElementById(decodeURIComponent(location.hash.slice(1)));}catch(e){}const lvl=owner(t);if(lvl)show(lvl);return!!lvl;};sec.addEventListener("click",ev=>{if(ev.metaKey||ev.ctrlKey||ev.shiftKey||ev.altKey)return;const a=ev.target.closest("a[href^=\"#\"]");if(!a)return;const t=document.getElementById(a.getAttribute("href").slice(1)),lvl=owner(t);if(!lvl)return;if(t===lvl){ev.preventDefault();show(lvl,true);try{history.pushState(null,"","#"+lvl.id);}catch(e){}}else show(lvl);});window.addEventListener("hashchange",fromHash);sec.classList.add("c4-live");if(!fromHash())show(levels[0]);});})();</script><script data-freshness-script>(()=>{const now=new Date(),today=Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate()),stale=[];document.querySelectorAll("[data-observed-on][data-kind][data-max-age-days]:not([data-superseded-on])").forEach(el=>{const t=Date.parse(el.dataset.observedOn+"T00:00:00Z");if(Number.isNaN(t))return;const age=Math.max(0,Math.round((today-t)/864e5)),old=age>Number(el.dataset.maxAgeDays);el.toggleAttribute("data-stale",old);const badge=el.id&&document.querySelector("[data-freshness-for=\""+CSS.escape(el.id)+"\"]");if(badge){const a=badge.querySelector(".fz-age");if(a){a.textContent=age===0?"Observed today":"Observed "+age+(age===1?" day":" days")+" ago";a.title=el.dataset.observedOn;}const s=badge.querySelector(".fz-stale");if(s)s.hidden=!old;}if(old)stale.push(el);});const strip=document.getElementById("freshness-strip");if(!strip)return;const list=strip.querySelector("ul"),count=strip.querySelector(".fz-count");list.replaceChildren(...stale.map(el=>{const li=document.createElement("li"),a=document.createElement("a"),s=document.createElement("span");a.href="#"+el.id;a.textContent=el.dataset.freshnessLabel||el.id;s.textContent=" observed "+el.dataset.observedOn+(el.dataset.carried?" · "+el.dataset.carried:"");li.append(a,s);return li;}));if(count)count.textContent=stale.length+(stale.length===1?" block is older than its kind allows":" blocks are older than their kind allows");strip.hidden=!stale.length;strip.addEventListener("click",e=>{const a=e.target.closest("a[href^=\"#\"]");if(!a)return;let n=document.getElementById(a.getAttribute("href").slice(1));for(;n;n=n.parentElement)if(n.tagName==="DETAILS")n.open=true;});})();</script></body></html>

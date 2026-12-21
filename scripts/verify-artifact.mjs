@@ -4,6 +4,7 @@ import { pathToFileURL } from 'node:url';
 import { createHash } from 'node:crypto';
 import { canonical, verifyHistory } from './assessment-engine.mjs';
 import { auditFreshness } from './freshness.mjs';
+import { readC4Model, validateC4 } from './render-c4.mjs';
 
 async function safeFile(root, file) {
   if (typeof file !== 'string' || isAbsolute(file) || file.split(/[\\/]/).includes('..')) throw new Error('Manifest paths must stay inside the artifact directory');
@@ -78,6 +79,20 @@ export async function verifyArtifact(manifestPath, { expectedHistoryLockSha256 }
     if (!new RegExp(`<section\\b(?=[^>]*\\bid=["']view-${id}["'])(?=[^>]*\\bdata-view=["']${id}["'])(?=[^>]*\\bdata-skill-pipeline=["']${id}["'])`).test(html)) throw new Error(`Pipeline view ${id} is missing (render it with renderSkillFlowView)`);
   }
   for (const [, id] of html.matchAll(/\bdata-skill-pipeline=["']([^"']+)["']/g)) if (!pipelines.includes(id)) throw new Error(`Artifact has a pipeline view ${id} that pipelineViews does not declare`);
+  // A C4 architecture view is its own view too, declared in `architectureViews`, in both directions. It carries its
+  // model, so a refresh updates the saved view instead of redrawing it, and it is dated like any architecture block.
+  const architecture = manifest.architectureViews ?? [];
+  if (!Array.isArray(architecture) || new Set(architecture).size !== architecture.length || architecture.some(id => typeof id !== 'string' || !/^[a-z][a-z0-9-]*$/.test(id))) throw new Error('architectureViews must be a unique list of lowercase view ids');
+  for (const id of architecture) {
+    if (!new RegExp(`<a\\b[^>]*\\bhref=["']#view-${id}["']`).test(html)) throw new Error(`Architecture view ${id} has no tab (href="#view-${id}")`);
+    if (!new RegExp(`<section\\b(?=[^>]*\\bid=["']view-${id}["'])(?=[^>]*\\bdata-view=["']${id}["'])(?=[^>]*\\bdata-c4-view=["']${id}["'])`).test(html)) throw new Error(`Architecture view ${id} is missing (render it with renderC4View)`);
+    const saved = readC4Model(html, id);
+    if (!saved) throw new Error(`Architecture view ${id} does not carry its model (script#${id}-c4-model), so the next refresh could not update it`);
+    validateC4(saved);
+    if (!new RegExp(`<section\\b(?=[^>]*\\bid=["']${id}-c4["'])(?=[^>]*\\bdata-kind=["']architecture["'])(?=[^>]*\\bdata-observed-on=["']${saved.observedOn.slice(0, 10)}["'])`).test(html)) throw new Error(`Architecture view ${id} shows a different observation date from its model (${saved.observedOn.slice(0, 10)})`);
+    for (const view of saved.views) if (!new RegExp(`<section\\b(?=[^>]*\\bid=["']${id}-${view.id}["'])(?=[^>]*\\bdata-c4-level=["']${view.level}["'])`).test(html)) throw new Error(`Architecture view ${id} is missing its ${view.level} level (${view.id})`);
+  }
+  for (const [, id] of html.matchAll(/\bdata-c4-view=["']([^"']+)["']/g)) if (!architecture.includes(id)) throw new Error(`Artifact has an architecture view ${id} that architectureViews does not declare`);
   // Every dated block declares its kind and observation date and shows its age; one current copy per section
   // family. A refresh (manifest.freshness.refreshedOn) may leave a block stale only by marking it carried.
   const freshness = auditFreshness(html, { maxAgeDays: manifest.freshness?.maxAgeDays, refreshedOn: manifest.freshness?.refreshedOn });

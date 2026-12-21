@@ -1,0 +1,16 @@
+# Synthetic.
+services:
+  site:
+    build: ./site
+    ports: ["8080:80"]
+    environment:
+      API_URL: http://api:4000
+  api:
+    build: ./api
+    ports: ["4000:4000"]
+    environment:
+      DATABASE_FILE: /data/saltmarsh.sqlite
+      POSTBOX_API_KEY: ${POSTBOX_API_KEY}
+    volumes: ["catalogue:/data"]
+volumes:
+  catalogue:
