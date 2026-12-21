@@ -827,3 +827,39 @@ browser checks (disclosed by the run).
 The new view names and freshness strip were also applied to a private hub and
 checked headless at 1440px light and 390px dark: no console errors, no
 horizontal scroll, the one stale block listed and its strip link opening it.
+
+## 2026-12-21 · C4 architecture views (unreleased candidate)
+
+Candidate: the `c4` mode, `scripts/render-c4.mjs`, `assets/c4.css`, the
+`architectureViews` check, scenarios 31 and 32. `node --test scripts/*.test.mjs`:
+222 of 222 pass. `git diff --check` clean.
+
+**Scenarios 31 and 32, author run, `claude-fable-5-2`, not blind.** The session
+that wrote the mode, the fixtures and the scenarios also ran them, against a copy
+of `fixtures/` outside the repository, with no spend cap involved because no
+second session was started. This shows the path works end to end. It does not
+show that a fresh session follows the reference, which is what these scenarios
+exist to test.
+
+- 31: wrote `architecture.c4.json` and `architecture.html` with the CLI. Context
+  6 elements and 6 relationships, Containers 9 and 10, Components of the API 10
+  and 12; 13 sources; 3 gaps (the stale write-up's MySQL, Heroku and RabbitMQ;
+  the admin console; where Postgres and Redis run). Textline drawn as planned
+  with SYN-41. No deployment view. No fixture file changed. The first two layouts
+  were refused by the validator (lines behind boxes) and were fixed by reordering
+  rows, which is the intended loop but costs a model two or three attempts.
+- 32: recovered the model with `readC4Model`, kept the five element ids and both
+  view ids, added Postbox with its arrow from the API, removed Search and
+  recorded it as not drawn, set `observedOn` to 2026-09-25, wrote the same file.
+  Model valid; the page shows the new date.
+
+Browser check, headless, on the two rendered pages and on a private hub with the
+view added as a fourth tab: 1440px and 1280px light and dark, 390px; no console
+errors, no body-level horizontal scroll, no duplicate ids; a box, the level bar
+and a deep link each open the right level; the diagram centres and shows its
+scroll hint at 390px. Not checked: a screen reader, print output, Safari or
+Firefox.
+
+**Owed before release** (AGENTS.md): blind runs of 31 and 32 on two models,
+including the intended lead, and the lead-model grading run for the release.
+None was run here, by instruction: no paid evaluations and no second sessions.

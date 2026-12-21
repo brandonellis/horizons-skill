@@ -2,6 +2,48 @@
 
 ## Unreleased
 
+- New `c4` mode (`/horizons c4 [<scope>]`): a C4 architecture view of the project,
+  read from its code, configuration and infrastructure files. `references/c4-diagrams.md`
+  says when each level belongs (System context always; Containers, Components and
+  Deployment only where the files support them; Code never drawn), what to read,
+  and how a refresh updates the saved view. Never self-selected.
+- New `scripts/render-c4.mjs` and `assets/c4.css`: one cited model drawn as inline
+  SVG on the host's tokens. A box opens the level below it; each relationship is
+  numbered on the diagram and listed in words; every element and relationship
+  links to its source; what was left out is listed with the reason. Shape carries
+  the meaning, so no new hue. Without JavaScript and in print every level is on
+  the page; on a phone the diagram scrolls inside its own region. The validator
+  refuses a box, arrow or deployment group with no source, a box with no line, a
+  level that shows the wrong kind of element, and a layout where a line would pass
+  behind a box or a boundary would enclose an outsider.
+- Inside a roadmap the view is its own tab from `renderC4View`, dated as an
+  `architecture` block. `verify-artifact.mjs` checks every id in the manifest's new
+  `architectureViews` for its tab, panel, levels, saved model and date, and refuses
+  an undeclared one. The page carries its model (`readC4Model`), so a refresh
+  updates the saved view. `node scripts/render-c4.mjs MODEL.json OUT.html` writes
+  a standalone page.
+- Scenarios 31 and 32 and two synthetic fixtures exercise a first build against a
+  stale architecture write-up, and a refresh that must update the saved model in
+  place.
+- One place to swap typefaces: every stylesheet in `assets/` reads
+  `--rm-font-display`, `--rm-font-body` and `--rm-font-mono`. A branded hub had its
+  matrix headers and view headings in the fallback face because the families were
+  hard-coded per selector.
+- Roadmap matrix: the stream label no longer overflows its column, and in a dark
+  scheme the header row uses the quiet surface with a strong rule (the ink-filled
+  header was the brightest thing on the page).
+- Masthead: the title never breaks, and its subtitle drops under it before the
+  tabs are squeezed, so a fourth or fifth tab fits.
+- Starter: timestamps print in words (`14 Sep 2026, 12:00 UTC`) with the exact
+  value in `datetime`; header links are full-height tap targets and the header
+  stacks on a phone.
+- Freshness strip: a full border replaces the thick one-sided accent.
+- `frontmatter.test.mjs` no longer fails in a plain clone or a worktree: the
+  directory names the command only under `skills/`; elsewhere the plugin manifest
+  is checked.
+- Docs: README's description of `SKILL.md` and a cross-reference in
+  `artifact-views.md` pointed at sections that had moved.
+
 ## 2.16.0 - 2026-10-29
 
 - A valid exception-register entry now lowers no letter at any tier, A+
