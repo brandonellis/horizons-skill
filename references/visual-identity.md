@@ -111,8 +111,8 @@ problem.
 **Only invent a visual world when the project genuinely has no design system**,
 and then record what you invented in the same block so the next run inherits it.
 The skill's own default, when nothing exists to inherit, is the readiness
-register in `SKILL.md`: condensed grotesque caps display, workhorse grotesque
-body, mono tokens. State that you used the default rather than implying the
+register in `DESIGN.md` and `assets/progress-shell.css`: condensed grotesque caps
+display, workhorse grotesque body, mono for dates and revisions. State that you used the default rather than implying the
 project chose it.
 
 The user's own words outrank all of the above, including a request for a look
