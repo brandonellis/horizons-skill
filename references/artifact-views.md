@@ -28,6 +28,7 @@ that order, and a grade-only artifact need not fabricate a roadmap.
 - Freshness and one current copy
 - Architecture figures
 - Skill-pipeline views
+- C4 architecture views
 - Copy-ready view shell
 - One bounded verification round, when browser tools are available
 - Learning and evaluation evidence
@@ -144,8 +145,8 @@ Long ticket explanations stay in the canonical details, with return navigation.
 
 Where reconciliation finds an item whose cited work closed, reopened, or whose
 stated gate cleared while its horizon stayed put, that is a prompt to the driver
-naming the item and the tickets, not a row in the drift table. See SKILL.md,
-"Unresolved choices are prompts, not omissions". The horizon still does not move
+naming the item and the tickets, not a row in the drift table. See
+`unresolved-choices.md`. The horizon still does not move
 without an answer.
 
 A user-approved horizon change overrides the old planning snapshot in every
@@ -339,7 +340,8 @@ it is. Use `scripts/freshness.mjs` with `assets/freshness.css`:
 - `verify-artifact.mjs` fails a page with a dated block that lacks a kind, a
   date, its maximum age or a visible age, and fails two current copies of the
   same `data-section-family`. A block that is not current-dated content (a
-  roadmap card, a pipeline view) carries no freshness attributes.
+  roadmap card, a pipeline view) carries no freshness attributes. A C4 view is
+  dated content: `renderC4` gives it the `architecture` kind and its badge.
 
 ## Architecture figures
 
@@ -365,6 +367,23 @@ per pipeline, named after it, beside the existing views. Render it with
 id in the manifest's `pipelineViews`; `verify-artifact.mjs` fails a declared
 view with no tab or panel, and a pipeline view the manifest does not declare.
 Add one only when the user named the mode or the artifact already carries it.
+
+## C4 architecture views
+
+A C4 view (`references/c4-diagrams.md`) is its own view: one tab beside the
+existing ones, with System context, Containers, Components and, where it earns
+its place, Deployment as levels inside it. Render it with `renderC4View` from
+`scripts/render-c4.mjs` and `assets/c4.css`, and declare its id in the
+manifest's `architectureViews`; `verify-artifact.mjs` fails a declared view with
+no tab, panel, level or saved model, a view whose shown date differs from its
+model's, and a C4 view the manifest does not declare. The view is a dated
+`architecture` block, so it carries a freshness badge and joins the stale strip
+after 30 days. Add one only when the user named the mode or the artifact already
+carries it. On refresh, update the saved model; do not redraw it.
+
+A hand-drawn figure under "Architecture figures" explains one point inside
+another view. A C4 view is the standing map of the system. Use the C4 view when
+the reader needs to find a part; use a figure when they need to see one idea.
 
 ## Copy-ready view shell
 

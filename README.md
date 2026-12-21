@@ -95,6 +95,7 @@ Record that planning decision and preserve the existing evidence and grades.
 | `wsjf [<source>]` | Optional human-confirmed cost-of-delay ranking |
 | `grade` / `score` | Assessment against the established baseline and rubric, with immutable history |
 | `skill-pipeline [<skills>]` | Swimlane page of how the named skills chain: steps, person gates, tools and stores, avenues, run order and live/building status, read from the skills only |
+| `c4 [<scope>]` | C4 architecture view of the project, read from its code, configuration and infrastructure files: System context, Containers, Components and, where it helps, Deployment, each box and arrow citing its source. A tab in the roadmap hub or a standalone page |
 | `help` | Workflow explanations; no artifact work |
 
 Natural-language questions receive answers in conversation. They do not create
@@ -157,7 +158,7 @@ being cheaper. See [the execution contract](references/execution-contract.md).
 
 - `AGENTS.md` carries repository-maintenance instructions, including the required
   release handoff. It does not change what running the skill does to a project.
-- `evals/` holds the scenario suite: build, refresh, grade, timeline, and one
+- `evals/` holds the scenario suite: build, refresh, grade, timeline, C4 architecture views, and one
   where the right answer is prose and no artifact. Each scenario names the
   failure it exists to catch and what fails it outright. Maintainer-facing, not
   linked from `SKILL.md`, and never loaded during a run. `evals/README.md` says
@@ -172,7 +173,7 @@ being cheaper. See [the execution contract](references/execution-contract.md).
 - `assets/stakeholder-visuals.css` supplies delivery bars, baseline-cohort marks,
   linked win lists and the responsive Gantt. Use with the progress shell assets.
 
-- `SKILL.md` is the skill itself: modes, the four phases, the decided rules.
+- `SKILL.md` is the skill itself: the mode table, source and planning rules, and the artifact and history invariants. The four phases live in `references/full-workflow.md`.
 - `references/artifact-views.md` is the shared-model/view contract, copy-ready
   accessible tabs, responsive/print behavior and interaction verification.
 - `references/progress-layout.md` is the progress-first composition, scope and
@@ -214,6 +215,7 @@ being cheaper. See [the execution contract](references/execution-contract.md).
 - `scripts/grade-opportunities.mjs` derives conditional grade plans without changing assessments.
 - `scripts/render-learning-wheel.mjs` with `assets/learning-wheel.css` draws the leadership view of learning loops: status, what each learns from and improves, why one is off, and each loop as a cycle; with a `flywheel` model, the whole cycle (agents, responses, loops, what changes, eval guards) on one ring.
 - `references/skill-pipeline.md` and `scripts/render-skill-flow.mjs` with `assets/skill-flow.css` draw the `skill-pipeline` view: how named skills chain, who decides at each gate, which tools each step uses, every avenue through the flow, the run order and what is live or being built. Inside a roadmap each pipeline is its own tab (`renderSkillFlowView`), declared in the manifest's `pipelineViews` so `verify-artifact.mjs` checks it.
+- `references/c4-diagrams.md` and `scripts/render-c4.mjs` with `assets/c4.css` draw the `c4` view: System context, Containers, Components and Deployment from one cited model, with drill-down from a box to the level below it, each relationship numbered on the diagram and listed in words, a table of elements with sources, and a list of what was left out and why. The validator refuses a box or arrow with no source and a layout it cannot draw cleanly. Inside a roadmap the view is its own tab (`renderC4View`), declared in the manifest's `architectureViews` so `verify-artifact.mjs` checks it; the page carries its model, so a refresh updates the saved view (`readC4Model`). `node scripts/render-c4.mjs MODEL.json OUT.html` writes a standalone page.
 - `scripts/freshness.mjs` with `assets/freshness.css` gives every dated block a kind, its observation date and a visible age, marks a block past its kind's maximum age Stale, lists stale blocks in a strip at the top, and keeps one current copy per section family; `verify-artifact.mjs` enforces it, and with `freshness.refreshedOn` refuses a refresh that leaves a block stale without saying so.
 - `scripts/package-skill.mjs` builds tested Claude Code and portable archives with checksums.
 - `scripts/summarize-evals.mjs` reports local journey measurements without treating unknowns as passes.

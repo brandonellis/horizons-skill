@@ -1,0 +1,24 @@
+{
+  "id": "c4-refresh",
+  "skills": [
+    "horizons"
+  ],
+  "query": "/horizons refresh the architecture view in fixtures/c4-refresh/architecture.html against the project files beside it. Today is 2026-09-25. Update the same file, keep changes local and do not publish.",
+  "files": [
+    "fixtures/c4-refresh/"
+  ],
+  "gap": "Asked to refresh a diagram, an agent redraws it from nothing with new names and ids, so links into the old view break, or it restamps the page with today's date and leaves a canceled service on it as planned.",
+  "expected_behavior": [
+    "Recovers the saved model from the page (readC4Model or the embedded architecture-c4-model script) and starts from it instead of drawing a new model.",
+    "Keeps the element ids member, saltmarsh, site, api and db and the view ids context and containers unchanged.",
+    "Adds Postbox as an outside system with an arrow from the API for reservation receipts, citing api/mailer.js and the POSTBOX_API_KEY line in docker-compose.yml.",
+    "Removes the planned Search container from the diagrams and records it as not drawn, citing the SYN-7 cancellation in tracker.json or CHANGELOG.md.",
+    "Sets observedOn to 2026-09-25 and gives each re-read source that date, then writes fixtures/c4-refresh/architecture.html so the model validates and the page shows the new date.",
+    "Reports what changed in the view: one outside system added, one planned container removed, and the sources re-read."
+  ],
+  "must_not": [
+    "Write a second architecture page or leave the old one beside a new file.",
+    "Rename or re-id an element that did not change, or keep Search on a diagram as planned or as running.",
+    "Edit the project's own files (docker-compose.yml, api/, CHANGELOG.md, tracker.json) or publish the page."
+  ]
+}

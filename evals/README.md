@@ -105,6 +105,19 @@ Question scenarios stop at the question when no answer is supplied; do not inven
 an answer to make the run complete. The automated suite validates scenario files,
 not these behavioral outcomes. Record any tool or model limitations in RESULTS.
 
+## C4 architecture views
+
+Scenario 31 builds a C4 page from `fixtures/c4-architecture/`, an invented
+booking product whose older architecture write-up names a database, a queue and
+an admin console that later changes replaced or never built, and whose tracker
+plans a provider that does not run yet. It checks that the page draws what the
+files show, cites them, and lists the rest as not drawn. Scenario 32 refreshes
+the saved view in `fixtures/c4-refresh/architecture.html`, drawn from an earlier
+state of a second invented project: one integration was added and one planned
+service was canceled. It checks that the saved model is updated in place, with
+its ids kept, instead of being redrawn. The page in that fixture was written by
+`scripts/render-c4.mjs`; regenerate it if the renderer's markup changes.
+
 ## First-use and recurring-review journeys
 
 Scenarios 16–19 exercise the lightweight path with all necessary scope decisions

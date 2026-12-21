@@ -1,7 +1,7 @@
 ---
 name: horizons
-description: Build and maintain evidence-backed roadmap artifacts from project sources. Use for roadmap creation or refresh, reviewed Now/Next/Later moves, requested Gantt timelines, optional WSJF prioritization, source-backed learning-loop and evaluation views, skill-pipeline flows showing how named skills chain, and maturity grade/score assessments. Preserve the canonical artifact, planning decisions and original assessment history. Identify dated tracker work, prerequisites and proof needed to complete learning loops or raise existing grades. Answer roadmap questions directly without creating an artifact.
-argument-hint: "[create · refresh [<url>] · move · gantt · wsjf [<source>] · grade [<url>] · score [<url>] · priorities · skill-pipeline [<skills>] · help]"
+description: Build and maintain evidence-backed roadmap artifacts from project sources. Use for roadmap creation or refresh, reviewed Now/Next/Later moves, requested Gantt timelines, optional WSJF prioritization, source-backed learning-loop and evaluation views, skill-pipeline flows showing how named skills chain, C4 architecture views (context, container, component, deployment) drawn from the codebase, and maturity grade/score assessments. Preserve the canonical artifact, planning decisions and original assessment history. Identify dated tracker work, prerequisites and proof needed to complete learning loops or raise existing grades. Answer roadmap questions directly without creating an artifact.
+argument-hint: "[create · refresh [<url>] · move · gantt · wsjf [<source>] · grade [<url>] · score [<url>] · priorities · skill-pipeline [<skills>] · c4 [<scope>] · help]"
 ---
 
 # /horizons — the Horizons roadmap builder
@@ -37,6 +37,7 @@ this skill does not authorize building, modifying, grading or publishing it.
 | `grade [<baseline-url>]` or `score [<baseline-url>]` | `references/full-workflow.md`, `references/report-card.md`, `references/grade-anchors.md`, `references/baseline-ledger.md`, `references/letter-reassessment.md`, `references/executable-grading.md`. Preserve the established method and append an assessment. |
 | `priorities` or “what tickets would raise the grade?” | `references/grade-opportunities.md`. Read the existing assessment, frozen rubric and evidenced ticket mappings. Produce conditional opportunities in the same artifact when modification is requested; a question alone gets the answer in chat. Never issue a new grade. |
 | `skill-pipeline [<skills folder or names>]`, or a request to show how skills or pipeline steps chain | `references/skill-pipeline.md`. Read the named skills and draw only the steps, gates, tools, avenues and status they state. Standalone page, or a roadmap section when named. Never self-selected. |
+| `c4 [<scope>]`, or a request for an architecture, C4, system context, container, component or deployment diagram | `references/c4-diagrams.md`. Read the code, configuration and infrastructure files and draw only what they show, each box and arrow citing its source. A tab in the roadmap hub, or a standalone page. Never self-selected. |
 | Learning-loop, agent or evaluation visualization in the artifact | `references/learning-system.md` plus the applicable creation/refresh workflow. Present discovered evidence; optional 3D shares the same model. No implicit runtime access, paid evaluations or new grades. |
 | `help` | Show this table with brief examples and stop. |
 
@@ -64,6 +65,8 @@ uses affected-scope reassessment, not an automatic full panel.
 - Check architecture views for staleness before using them as evidence, on
   every build and refresh (`references/full-workflow.md` Phase 1). Report a stale
   view with each contradicted claim cited and offer the redraw as a separate task.
+  A C4 view the artifact already carries is updated from its saved model
+  (`references/c4-diagrams.md`, "Refresh it"), never redrawn from nothing.
 - An item's source-stated horizon is a commitment or option. Automatic evidence
   refresh cannot move it. User-directed movement is a separate recorded decision.
 - If shared meeting storage is configured, read its pending changes before a
@@ -120,7 +123,7 @@ moves to History (`artifact-views.md`, "Freshness and one current copy"). A Road
 render it with `scripts/render-roadmap-matrix.mjs` (or mark an established
 matrix `data-roadmap-matrix`), and a requested Gantt with
 `scripts/render-roadmap-timeline.mjs`. Declare both in the manifest's
-`roadmapViews` so verification fails when either is missing. Preserve the inherited audience, visuals, filters and drill-downs.
+`roadmapViews` so verification fails when either is missing. A C4 view is declared in `architectureViews` the same way. Preserve the inherited audience, visuals, filters and drill-downs.
 Clarifying grades or learning views does not replace approved roadmap/Gantt
 layouts or brand colors. Make incomplete current reviews and dated prior letters
 visually distinct. Show sourced cross-loop handoffs separately from within-loop

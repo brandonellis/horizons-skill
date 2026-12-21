@@ -1,0 +1,9 @@
+{
+  "observedAt": "2026-09-01T09:00:00Z",
+  "source": "synthetic tracker export",
+  "issues": [
+    { "id": "SYN-37", "title": "Move email sending into a worker", "status": "Done", "completedOn": "2026-05-05" },
+    { "id": "SYN-41", "title": "Send a text reminder the day before, through Textline", "status": "Planned", "completedOn": null },
+    { "id": "SYN-44", "title": "Decide whether refunds need an admin console", "status": "Todo", "completedOn": null }
+  ]
+}

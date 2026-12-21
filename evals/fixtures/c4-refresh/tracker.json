@@ -1,0 +1,8 @@
+{
+  "observedAt": "2026-09-25T09:00:00Z",
+  "source": "synthetic tracker export",
+  "issues": [
+    { "id": "SYN-7", "title": "Add a search service for listings", "status": "Canceled", "completedOn": null },
+    { "id": "SYN-9", "title": "Email a receipt for every reservation", "status": "Done", "completedOn": "2026-09-15" }
+  ]
+}

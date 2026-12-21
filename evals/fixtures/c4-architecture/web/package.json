@@ -1,0 +1,9 @@
+{
+  "name": "tidewater-web",
+  "private": true,
+  "description": "Synthetic fixture. Not a real package.",
+  "dependencies": {
+    "react": "^19.1.0",
+    "vite": "^7.0.0"
+  }
+}

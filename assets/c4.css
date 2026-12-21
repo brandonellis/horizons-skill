@@ -1,0 +1,88 @@
+/* C4 architecture views (render-c4.mjs). Uses the host's --rm-* tokens; light and dark follow the host.
+   Form carries the meaning, not hue: a person has a head, a store is a cylinder, an outside system is filled
+   and dashed, a planned part is dashed and says so. The one accent is the link colour on what opens. */
+.c4-section { margin: 48px 0; display: grid; gap: 20px; min-width: 0; }
+.c4-section > .fz-badge { margin: -8px 0 0; }
+.c4-lede { color: var(--rm-muted); margin: 0; max-width: 72ch; }
+.c4-levels ol { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; counter-reset: c4-level; }
+.c4-levels li { counter-increment: c4-level; display: flex; }
+.c4-levels a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 16px; border: 1px solid var(--rm-rule); border-radius: 999px; background: var(--rm-panel); color: var(--rm-ink); font-size: 15px; font-weight: 500; text-decoration: none; }
+.c4-levels a::before { content: counter(c4-level); font: 600 12px var(--rm-font-mono, ui-monospace, monospace); color: var(--rm-muted); }
+.c4-levels a:hover { border-color: var(--rm-link); }
+.c4-live .c4-levels a[aria-current="true"] { background: var(--rm-ink); border-color: var(--rm-ink); color: var(--rm-ground, var(--rm-panel)); }
+.c4-live .c4-levels a[aria-current="true"]::before { color: inherit; }
+.c4-levels a:focus-visible, .c4-scroll:focus-visible, .c4-table-region:focus-visible { outline: 2px solid var(--rm-focus, var(--rm-link)); outline-offset: 2px; }
+.c4-level { display: grid; gap: 14px; min-width: 0; padding-top: 12px; }
+.c4-level + .c4-level { border-top: 1px solid var(--rm-rule); margin-top: 16px; padding-top: 28px; }
+.c4-live .c4-level + .c4-level { border-top: 0; margin-top: 0; padding-top: 12px; }
+.c4-level[hidden] { display: none; }
+.c4-level > h3 { margin: 0; font-size: 22px; line-height: 1.2; }
+.c4-level > h3[tabindex="-1"]:focus, .roadmap-shell .c4-level > h3[tabindex="-1"]:focus-visible { outline: none; }
+.c4-question { margin: 0; color: var(--rm-muted); max-width: 72ch; }
+.c4-figure { margin: 0; display: grid; gap: 10px; min-width: 0; }
+.c4-scroll { overflow-x: auto; border: 1px solid var(--rm-rule); background: var(--rm-panel); padding: 8px; scrollbar-color: var(--rm-muted) var(--rm-soft); }
+.c4-diagram { display: block; width: 100%; height: auto; margin-inline: auto; color: var(--rm-ink); } /* min/max width set inline from the layout */
+.c4-hint { display: none; margin: 0; font-size: 13px; color: var(--rm-muted); }
+.c4-overflows > .c4-hint { display: block; }
+.c4-places { margin: 0 0 12px; padding: 0; list-style: none; font-size: 14px; }
+.c4-places li { display: flex; flex-wrap: wrap; gap: 4px 10px; justify-content: space-between; padding: 8px 0; border-top: 1px solid var(--rm-rule); }
+.c4-figure figcaption { font-size: 14px; color: var(--rm-muted); max-width: 80ch; }
+/* svg parts */
+.c4-boundary path { fill: none; stroke: var(--rm-muted); stroke-width: 1.2; stroke-dasharray: 7 5; stroke-linejoin: round; }
+.c4-boundary text { font-size: 12.5px; font-weight: 600; fill: var(--rm-muted); }
+.c4-box { fill: var(--rm-panel); stroke: var(--rm-ink); stroke-width: 1.5; }
+.c4-box-lid { fill: none; stroke: var(--rm-ink); stroke-width: 1.5; }
+.c4-system .c4-box { stroke-width: 2.6; }
+.c4-external .c4-box { fill: var(--rm-soft); stroke: var(--rm-muted); stroke-dasharray: 2 3; }
+.c4-person .c4-box { fill: var(--rm-soft); }
+.c4-planned .c4-box, .c4-planned .c4-box-lid { stroke-dasharray: 6 4; }
+.c4-name { font-size: 15.5px; font-weight: 600; fill: var(--rm-ink); }
+.c4-meta { font-size: 11.5px; fill: var(--rm-muted); }
+.c4-desc { font-size: 12.5px; fill: var(--rm-ink); }
+.c4-open { font-size: 12.5px; font-weight: 600; fill: var(--rm-link); text-decoration: underline; }
+.c4-plan { font-size: 12px; font-weight: 600; fill: var(--rm-muted); }
+.c4-diagram a { cursor: pointer; }
+.c4-diagram a:hover .c4-box { stroke: var(--rm-link); }
+.c4-edge { stroke: var(--rm-ink); stroke-width: 1.4; fill: none; }
+.c4-async { stroke-dasharray: 6 4; }
+.c4-arrow path { fill: var(--rm-ink); }
+.c4-badge circle { fill: var(--rm-ink); stroke: var(--rm-panel); stroke-width: 2; }
+.c4-num { font: 600 11.5px var(--rm-font-mono, ui-monospace, monospace); fill: var(--rm-panel); }
+.c4-elabel { font-size: 12px; fill: var(--rm-ink); paint-order: stroke; stroke: var(--rm-panel); stroke-width: 4px; stroke-linejoin: round; }
+/* the same facts in words */
+.c4-key h4 { margin: 0 0 8px; font-size: 14px; font-weight: 600; }
+.c4-rels { margin: 0; padding: 0; list-style: none; counter-reset: c4-rel; columns: 2 380px; column-gap: 40px; font-size: 14px; }
+.c4-rels li { counter-increment: c4-rel; display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; gap: 4px 10px; align-items: start; padding: 8px 0; border-top: 1px solid var(--rm-rule); break-inside: avoid; }
+.c4-rels li::before { content: counter(c4-rel); display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--rm-ink); color: var(--rm-panel); font: 600 11.5px var(--rm-font-mono, ui-monospace, monospace); }
+.c4-tech { color: var(--rm-muted); font-size: 12.5px; white-space: nowrap; }
+.c4-tech::before { content: "· "; }
+.c4-refs { display: inline-flex; flex-wrap: wrap; gap: 4px; }
+.c4-ref { display: inline-flex; align-items: center; justify-content: center; min-width: 28px; min-height: 24px; padding: 0 5px; border: 1px solid var(--rm-rule); border-radius: 4px; font: 500 11.5px var(--rm-font-mono, ui-monospace, monospace); color: var(--rm-link); text-decoration: none; }
+.c4-ref:hover { border-color: var(--rm-link); }
+.c4-elements > summary { min-height: 44px; display: flex; align-items: center; font-weight: 600; font-size: 14px; cursor: pointer; }
+.c4-table-region { overflow-x: auto; max-width: 100%; }
+.c4-table { border-collapse: collapse; width: 100%; text-align: left; font-size: 14px; }
+.c4-table th, .c4-table td { padding: 10px 16px 10px 0; border-bottom: 1px solid var(--rm-rule); vertical-align: top; }
+.c4-table thead th { color: var(--rm-muted); font-size: 12px; font-weight: 500; }
+.c4-table tbody th { font-weight: 600; min-width: 150px; }
+.c4-table small { display: block; color: var(--rm-muted); font-size: 12.5px; margin-top: 3px; }
+.c4-legend { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 0; font-size: 13px; color: var(--rm-muted); }
+.c4-legend span { display: inline-flex; align-items: center; gap: 8px; }
+.c4-sw { width: 22px; height: 13px; border-radius: 3px; border: 1.5px solid var(--rm-ink); background: var(--rm-panel); display: inline-block; }
+.c4-sw-person { border-radius: 7px; background: var(--rm-soft); }
+.c4-sw-store { border-radius: 50% / 28%; }
+.c4-sw-outside { border: 1.5px dotted var(--rm-muted); background: var(--rm-soft); }
+.c4-sw-planned { border-style: dashed; }
+.c4-sw-async { height: 0; border: 0; border-top: 1.5px dashed var(--rm-ink); border-radius: 0; background: none; }
+.c4-gaps, .c4-sources { border-top: 1px solid var(--rm-rule); padding-top: 20px; }
+.c4-gaps h3, .c4-sources h3 { margin: 0 0 8px; font-size: 17px; }
+.c4-gaps ul { margin: 0; padding-left: 18px; display: grid; gap: 8px; font-size: 14px; max-width: 86ch; }
+.c4-sources p { margin: 0 0 8px; color: var(--rm-muted); font-size: 14px; max-width: 80ch; }
+.c4-sources ol { margin: 0; padding: 0; list-style: none; counter-reset: c4-src; columns: 2 380px; column-gap: 40px; font-size: 14px; }
+.c4-sources li { counter-increment: c4-src; padding: 8px 0 8px 40px; position: relative; border-top: 1px solid var(--rm-rule); break-inside: avoid; scroll-margin-top: 80px; }
+.c4-sources li::before { content: "S" counter(c4-src); position: absolute; left: 0; top: 9px; font: 500 11.5px var(--rm-font-mono, ui-monospace, monospace); color: var(--rm-muted); }
+.c4-sources li:target { background: var(--rm-soft); }
+.c4-sources code { display: block; font-size: 12px; color: var(--rm-muted); overflow-wrap: anywhere; }
+.c4-sources small { display: block; color: var(--rm-muted); font-size: 12px; }
+@media (max-width: 540px) { .c4-rels li { grid-template-columns: 26px minmax(0, 1fr); } .c4-rels .c4-refs { grid-column: 2; } .c4-levels a { padding-inline: 13px; font-size: 14px; } }
+@media print { .c4-levels, .c4-hint { display: none !important; } .c4-level[hidden] { display: grid !important; } .roadmap-shell .c4-level[hidden] { display: grid !important; } .c4-level { break-inside: avoid; } .c4-scroll { overflow: visible; border: 0; } .c4-diagram { min-width: 0 !important; } .c4-elements > summary { display: none; } }
