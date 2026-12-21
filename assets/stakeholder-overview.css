@@ -32,10 +32,10 @@
 .rm-grade-movement { list-style: none; margin: 20px 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-block: 1px solid var(--rm-rule); }
 .rm-grade-movement li + li { border-left: 1px solid var(--rm-rule); }
 .rm-grade-movement a { display: flex; flex-direction: column; gap: 6px; padding: 18px 20px; color: var(--rm-ink); text-decoration: none; }
-.rm-grade-movement strong { font: 600 38px/1.1 "Barlow Condensed", sans-serif; font-variant-numeric: tabular-nums; }
+.rm-grade-movement strong { font: 600 38px/1.1 var(--rm-font-display, "Barlow Condensed", Barlow, sans-serif); font-variant-numeric: tabular-nums; }
 .rm-grade-movement a > span:last-child { color: var(--rm-muted); font-size: 13px; text-decoration: underline; text-underline-offset: 3px; }
 .rm-grade-movement a:hover, .rm-grade-tile:hover { background: var(--rm-soft); }
-.roadmap-shell .rm-progress-intro > h2 { font: 600 clamp(34px, 4vw, 48px)/1.1 "Barlow Condensed", sans-serif; text-transform: uppercase; margin: 28px 0 12px; }
+.roadmap-shell .rm-progress-intro > h2 { font: 600 clamp(34px, 4vw, 48px)/1.1 var(--rm-font-display, "Barlow Condensed", Barlow, sans-serif); text-transform: uppercase; margin: 28px 0 12px; }
 .rm-progress-intro > p, .rm-evidence-intro { max-width: 70ch; color: var(--rm-muted); }
 .roadmap-shell .rm-outcomes { margin-block: 28px 36px; }
 .roadmap-shell .rm-outcomes .rm-structure-heading { border-bottom: 1px solid var(--rm-rule); margin: 0 0 16px; padding-bottom: 12px; }
@@ -48,14 +48,14 @@
 .roadmap-shell .rm-grade-tile { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; justify-content: flex-start; min-width: 0; padding: 16px; text-align: left; color: var(--rm-ink); text-decoration: none; border-right: 1px solid var(--rm-rule); }
 .roadmap-shell .rm-grade-tile:nth-child(n + 5) { border-top: 1px solid var(--rm-rule); }
 .roadmap-shell .rm-grade-tile:nth-child(4n) { border-right: 0; }
-.roadmap-shell .rm-grade-tile strong { font: 600 42px/1 "Barlow Condensed", sans-serif; font-variant-numeric: tabular-nums; }
+.roadmap-shell .rm-grade-tile strong { font: 600 42px/1 var(--rm-font-display, "Barlow Condensed", Barlow, sans-serif); font-variant-numeric: tabular-nums; }
 .roadmap-shell .rm-grade-tile span { font-size: 13px; color: var(--rm-muted); overflow-wrap: anywhere; }
 .roadmap-shell .rm-grade-tile > span:first-child { color: var(--rm-ink); }
 .roadmap-shell .rm-grade-tile[data-grade-state="not-reassessed"] strong,
 .roadmap-shell .rm-grade-tile[data-grade-state="blocked"] strong { opacity: .75; }
 .roadmap-shell .rm-grade-tile[data-grade-scope="lens"] { grid-column: span 2; border-top: 1px solid var(--rm-rule); }
 .roadmap-shell .rm-grade-tile[data-grade-scope="lens"]:last-child { border-right: 0; }
-.roadmap-shell .rm-grade-tile small { display: inline-block; font: 600 11px/1 "Barlow Condensed", sans-serif; text-transform: uppercase; letter-spacing: .12em; padding: 3px 6px; border: 1px solid var(--rm-rule); color: var(--rm-muted); vertical-align: middle; }
+.roadmap-shell .rm-grade-tile small { display: inline-block; font: 600 11px/1 var(--rm-font-display, "Barlow Condensed", Barlow, sans-serif); text-transform: uppercase; letter-spacing: .12em; padding: 3px 6px; border: 1px solid var(--rm-rule); color: var(--rm-muted); vertical-align: middle; }
 .rm-grade-scope-note { max-width: 75ch; margin-block: 12px 20px; font-size: 13px; color: var(--rm-muted); }
 .rm-assessment-context { max-width: 75ch; margin-block: 14px; }
 .rm-scale-breakdown { border-block: 1px solid var(--rm-rule); padding-block: 8px; }
@@ -63,7 +63,7 @@
 .rm-scale-summary p { font-size: 15px; }
 .rm-scale-breakdown > summary { font-weight: 600; }
 .rm-next-proof { margin-block: 32px; padding-block: 20px; border-block: 1px solid var(--rm-rule); }
-.roadmap-shell .rm-next-proof h2 { margin: 0 0 12px; font: 600 28px/1.2 "Barlow Condensed", sans-serif; }
+.roadmap-shell .rm-next-proof h2 { margin: 0 0 12px; font: 600 28px/1.2 var(--rm-font-display, "Barlow Condensed", Barlow, sans-serif); }
 .rm-next-proof ul { padding-left: 22px; max-width: 75ch; }
 .rm-next-proof li { margin-block: 10px; }
 .roadmap-shell .rm-progress-story { gap: 32px; margin-block: 32px; }
@@ -73,7 +73,7 @@
 .roadmap-shell #view-history > .rm-evidence-group { margin: 0; padding: var(--rm-space-section) 0; border-bottom: 1px solid var(--rm-rule); }
 .roadmap-shell .rm-evidence-group > h2 { margin: 0 0 var(--rm-space-content); }
 .roadmap-shell .rm-evidence-group > summary { padding: 22px 0; }
-.rm-evidence-group > summary strong { font: 600 27px/1.2 "Barlow Condensed", sans-serif; }
+.rm-evidence-group > summary strong { font: 600 27px/1.2 var(--rm-font-display, "Barlow Condensed", Barlow, sans-serif); }
 .rm-evidence-group > summary span { display: block; margin: 8px 0 0 18px; color: var(--rm-muted); font-size: 15px; max-width: 75ch; }
 .rm-evidence-records { padding: 0 20px 20px; }
 .rm-evidence-records > details { border-top: 1px solid var(--rm-rule); padding-block: 12px; }

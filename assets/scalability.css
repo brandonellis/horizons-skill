@@ -1,13 +1,13 @@
 .rm-scalability { margin-block: 40px; }
 .rm-scale-summary { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 28px; align-items: center; margin-block: 24px; }
 .rm-scale-overall { display: flex; flex-direction: column; align-items: flex-start; color: var(--rm-ink); text-decoration: none; }
-.rm-scale-overall strong { font: 700 64px/1.1 "Barlow Condensed", sans-serif; }
+.rm-scale-overall strong { font: 700 64px/1.1 var(--rm-font-display, "Barlow Condensed", Barlow, sans-serif); }
 .rm-scale-overall span { color: var(--rm-muted); font-size: 14px; }
 .rm-scale-summary p { max-width: 72ch; }
 .rm-scale-dimensions { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin-block: 24px; border-block: 1px solid var(--rm-rule); }
 .rm-scale-dimensions a { display: flex; flex-direction: column; gap: 6px; padding: 14px; color: var(--rm-ink); text-decoration: none; border-inline-end: 1px solid var(--rm-rule); }
 .rm-scale-dimensions a:last-child { border-inline-end: 0; }
-.rm-scale-dimensions strong { font: 700 32px/1.2 "Barlow Condensed", sans-serif; }
+.rm-scale-dimensions strong { font: 700 32px/1.2 var(--rm-font-display, "Barlow Condensed", Barlow, sans-serif); }
 .rm-scale-dimensions span { font-size: 14px; }
 .rm-scale-scroll { max-width: 100%; overflow-x: auto; }
 .rm-scale-table { width: 100%; min-width: 640px; border-collapse: collapse; font-size: 14px; }

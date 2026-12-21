@@ -6,19 +6,19 @@
 .roadmap-shell .ll-heading h2 { margin: 0; font-size: 38px; line-height: 1.1; }
 .roadmap-shell .ll-heading p { max-width: 62ch; margin: 10px 0 0; }
 .ll-assessment { text-align: right; flex-shrink: 0; }
-.ll-assessment strong { font: 600 38px/1.05 'Barlow Condensed',sans-serif; display: block; color: var(--ll-blue); }
+.ll-assessment strong { font: 600 38px/1.05 var(--rm-font-display, "Barlow Condensed", Barlow, sans-serif); display: block; color: var(--ll-blue); }
 .ll-assessment small { display: block; max-width: 150px; margin-top: 8px; font-size: 11px; color: var(--rm-muted); }
 .ll-assessment span { display: block; font-size: 13px; margin-top: 5px; color: var(--rm-muted); }
 .roadmap-shell .ll-scope { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 18px 0 24px; color: var(--rm-muted); font-size: 13px; }
 .ll-scope a { color: var(--rm-link); }
 .roadmap-shell .ll-reading { display: grid; grid-template-columns: 1.25fr 1fr; gap: 32px; padding: 22px 0; border-block: 1px solid var(--rm-rule); }
-.roadmap-shell .ll-reading h3 { font: 600 23px/1.2 'Barlow Condensed',sans-serif; margin: 0 0 8px; }
+.roadmap-shell .ll-reading h3 { font: 600 23px/1.2 var(--rm-font-display, "Barlow Condensed", Barlow, sans-serif); margin: 0 0 8px; }
 .roadmap-shell .ll-reading p { margin: 0; max-width: 65ch; font-size: 15px; }
 .ll-close-count { color: var(--ll-blue); font-weight: 600; }
 .ll-reading a { display: inline-flex; align-items: center; min-height: 44px; margin-top: 4px; }
 .ll-toolbar { display: flex; justify-content: space-between; flex-wrap: wrap; align-items: center; gap: 12px; margin: 22px 0 16px; }
 .ll-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
-.roadmap-shell .ll-system button { font: 500 14px/1.3 Barlow,system-ui,sans-serif; color: var(--rm-ink); background: transparent; border: 1px solid var(--rm-rule); border-radius: 4px; min-height: 44px; padding: 9px 13px; cursor: pointer; }
+.roadmap-shell .ll-system button { font: 500 14px/1.3 var(--rm-font-body, Barlow, system-ui, sans-serif); color: var(--rm-ink); background: transparent; border: 1px solid var(--rm-rule); border-radius: 4px; min-height: 44px; padding: 9px 13px; cursor: pointer; }
 .roadmap-shell .ll-system button:hover { background: var(--rm-soft); }
 .roadmap-shell .ll-system button[aria-pressed="true"] { background: var(--ll-pale); color: var(--ll-blue); border-color: var(--ll-blue); }
 .roadmap-shell .ll-system :is(button,a,select):focus-visible { outline: 3px solid var(--rm-focus); outline-offset: 3px; }
@@ -28,7 +28,7 @@
 .ll-workspace { display: grid; grid-template-columns: minmax(0, 1fr) 310px; border-block: 1px solid var(--rm-rule); }
 .ll-main { min-width: 0; }
 .ll-inspector { padding: 24px; border-left: 1px solid var(--rm-rule); background: var(--rm-panel); min-width: 0; }
-.roadmap-shell .ll-inspector h3 { font: 600 27px/1.15 'Barlow Condensed',sans-serif; margin: 0 0 8px; }
+.roadmap-shell .ll-inspector h3 { font: 600 27px/1.15 var(--rm-font-display, "Barlow Condensed", Barlow, sans-serif); margin: 0 0 8px; }
 .roadmap-shell .ll-inspector p { margin: 12px 0; font-size: 15px; }
 .ll-inspector .ll-small, .ll-small { font-size: 13px; color: var(--rm-muted); }
 .ll-state { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; line-height: 1.35; color: var(--rm-muted); }
@@ -83,7 +83,7 @@
 .ll-graph-labels .ll-plane-label { position: absolute; color: var(--rm-muted); font-size: 11px; transform: translateX(-50%); white-space: nowrap; }
 .ll-camera-note { margin: 0 !important; padding: 12px 16px; font-size: 12px !important; color: var(--rm-muted); border-top: 1px solid var(--rm-rule); }
 .ll-evaluations { padding: 22px 24px; }
-.roadmap-shell .ll-evaluations h3 { font: 600 25px/1.2 'Barlow Condensed',sans-serif; margin: 0 0 8px; }
+.roadmap-shell .ll-evaluations h3 { font: 600 25px/1.2 var(--rm-font-display, "Barlow Condensed", Barlow, sans-serif); margin: 0 0 8px; }
 .roadmap-shell .ll-evaluations > p { margin: 0 0 22px; font-size: 14px; color: var(--rm-muted); }
 .ll-eval-table { border-collapse: collapse; width: 100%; }
 .roadmap-shell .ll-eval-table :is(th,td) { text-align: left; background: transparent; border: 0; border-bottom: 1px solid var(--rm-rule); padding: 13px 10px 13px 0; vertical-align: top; font-size: 14px; }
@@ -168,7 +168,7 @@
 
 /* Named loop navigation keeps selection separate from camera movement. */
 .ll-graph-intro { padding: 20px 16px; border-bottom: 1px solid var(--rm-rule); }
-.roadmap-shell .ll-graph-intro h3 { margin: 0 0 8px; font: 600 25px/1.2 'Barlow Condensed',sans-serif; }
+.roadmap-shell .ll-graph-intro h3 { margin: 0 0 8px; font: 600 25px/1.2 var(--rm-font-display, "Barlow Condensed", Barlow, sans-serif); }
 .roadmap-shell .ll-graph-intro p { margin: 0; max-width: 70ch; font-size: 14px; }
 .ll-graph-browser { display: grid; grid-template-columns: 190px minmax(0,1fr); }
 .ll-loop-browser { border-right: 1px solid var(--rm-rule); padding: 16px 10px; }
@@ -180,7 +180,7 @@
 .ll-graph-stage { min-width: 0; }
 .ll-graph-selection { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: center; padding: 16px; }
 .roadmap-shell .ll-graph-selection p { margin: 0 0 4px; }
-.roadmap-shell .ll-graph-selection h4 { margin: 0; font: 600 25px/1.2 'Barlow Condensed',sans-serif; }
+.roadmap-shell .ll-graph-selection h4 { margin: 0; font: 600 25px/1.2 var(--rm-font-display, "Barlow Condensed", Barlow, sans-serif); }
 .ll-loop-step, .ll-graph-scope { display: flex; flex-wrap: wrap; gap: 6px; }
 .ll-graph-tools .ll-picker { display: none; }
 .ll-graph-tools { justify-content: space-between; }
@@ -211,12 +211,12 @@
 .ll-walk-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 12px 16px; }
 .ll-walk-controls > span { color: var(--rm-muted); font-size: 12px; }
 .ll-node-numbers { position: absolute; inset: 0; pointer-events: none; }
-.ll-node-numbers span { position: absolute; transform: translate(-50%,-50%); font: 600 12px/1 Barlow,sans-serif; color: var(--rm-ground); background: var(--rm-ink); border-radius: 50%; width: 20px; height: 20px; display: grid; place-items: center; }
+.ll-node-numbers span { position: absolute; transform: translate(-50%,-50%); font: 600 12px/1 var(--rm-font-body, Barlow, system-ui, sans-serif); color: var(--rm-ground); background: var(--rm-ink); border-radius: 50%; width: 20px; height: 20px; display: grid; place-items: center; }
 .ll-walk-caption { padding: 16px; border-top: 1px solid var(--rm-rule); background: var(--rm-panel); }
 .ll-walk-caption strong { font-size: 14px; }
 .roadmap-shell .ll-walk-caption p { font-size: 13px; margin: 8px 0 0; }
 .ll-improve { padding: 20px 16px; border-top: 1px solid var(--rm-rule); }
-.roadmap-shell .ll-improve h4 { font: 600 25px/1.2 'Barlow Condensed',sans-serif; margin: 0 0 18px; }
+.roadmap-shell .ll-improve h4 { font: 600 25px/1.2 var(--rm-font-display, "Barlow Condensed", Barlow, sans-serif); margin: 0 0 18px; }
 .ll-improve dl { margin: 0 0 16px; }
 .ll-improve dt { font-size: 13px; font-weight: 600; margin-top: 16px; }
 .ll-improve dd { margin: 4px 0 0; font-size: 14px; overflow-wrap: anywhere; }
@@ -224,7 +224,7 @@
 .ll-improve details { margin-top: 12px; }
 .ll-improve li { margin-bottom: 12px; font-size: 14px; }
 .ll-quality-bar { margin-top: 24px; padding: 20px 0; border-top: 1px solid var(--rm-rule); }
-.ll-quality-bar summary { font: 600 23px/1.2 'Barlow Condensed',sans-serif; min-height: 44px; cursor: pointer; }
+.ll-quality-bar summary { font: 600 23px/1.2 var(--rm-font-display, "Barlow Condensed", Barlow, sans-serif); min-height: 44px; cursor: pointer; }
 .ll-quality-bar p, .ll-quality-bar li { max-width: 75ch; font-size: 15px; }
 .ll-quality-bar li { margin-bottom: 16px; }
 
