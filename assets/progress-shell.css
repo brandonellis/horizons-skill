@@ -63,6 +63,8 @@
 .rm-brand { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; flex: 1 1 16rem; min-width: 0; padding-block: 12px; }
 .rm-brand h1 { white-space: nowrap; }
 .rm-brand p { color: var(--rm-muted); font-size: 14px; }
+/* When the tabs wrap to their own row, the theme control stays at the right edge of whichever row it lands on. */
+.rm-mast > [data-theme-toggle] { margin-left: auto; }
 .roadmap-shell .view-tabs { display: flex; gap: 4px; overflow-x: auto; max-width: 100%; border: 0; padding: 0; }
 .roadmap-shell .view-tabs a {
   color: var(--rm-muted); text-decoration: none; display: inline-flex; align-items: center;
@@ -147,6 +149,9 @@
 .rm-plain-navigation { padding-top: 16px; }
 @media (max-width: 860px) {
   .rm-mast { gap: 16px; flex-wrap: wrap; padding: 20px 0 0; }
+  /* The tabs take the second row, so the first is the title and the theme control. Basis 0 lets the title
+     share that row with the control; a 16rem basis pushed the control onto a row of its own on a phone. */
+  .rm-brand { flex: 1 1 0; padding-block: 0; }
   .rm-mast .view-tabs { order: 3; width: 100%; }
   .rm-proof-list { grid-template-columns: 1fr; gap: 16px; }
   .rm-proof-list li { border-top-width: 1px; }
@@ -157,7 +162,12 @@
 @media (max-width: 540px) {
   .roadmap-shell { padding: 0 20px 32px; }
   .rm-brand { display: block; }
+  .rm-brand h1 { white-space: normal; overflow-wrap: anywhere; }
   .rm-brand p { margin-top: 4px; }
+  /* Every tab stays visible: tighter tabs first, and a second line when they still do not fit. A scrolling rail
+     cut the last tab off with nothing to say more existed. */
+  .roadmap-shell .view-tabs { flex-wrap: wrap; gap: 0; overflow-x: visible; }
+  .roadmap-shell .view-tabs a { padding-inline: 8px; font-size: 15px; }
   .rm-context { padding: 20px 0; }
   .rm-control { display: grid; gap: 8px; width: 100%; }
   .rm-control select { width: 100%; }

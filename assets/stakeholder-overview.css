@@ -85,7 +85,7 @@
 @media screen and (max-width: 600px) {
   .roadmap-shell .rm-roadmap-lead { grid-template-columns: 1fr; gap: 8px; margin-block: 16px; }
   .roadmap-shell .rm-mast { gap: 4px 12px; padding-top: 12px; }
-  .roadmap-shell .rm-mast .view-tabs a { min-height: 44px; padding: 8px 12px; }
+  .roadmap-shell .rm-mast .view-tabs a { min-height: 44px; padding: 8px; }
   .roadmap-shell .rm-roadmap-controls { gap: 4px; margin: 12px 0; }
   .roadmap-shell .rm-roadmap-controls .rm-toolbar { flex-basis: 100%; }
   .roadmap-shell .rm-roadmap-controls .rm-planning-detail { margin-left: 0; }
