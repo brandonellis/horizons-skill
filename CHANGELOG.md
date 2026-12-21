@@ -34,6 +34,10 @@
   header was the brightest thing on the page).
 - Masthead: the title never breaks, and its subtitle drops under it before the
   tabs are squeezed, so a fourth or fifth tab fits.
+- Masthead on a phone: the theme control stays on the title's row (it had dropped
+  to a row of its own at 390px), a long title wraps, and every tab stays visible:
+  tighter tabs first, then a second line. The scrolling rail had cut the fourth
+  tab off.
 - Starter: timestamps print in words (`14 Sep 2026, 12:00 UTC`) with the exact
   value in `datetime`; header links are full-height tap targets and the header
   stacks on a phone.
